@@ -53,8 +53,14 @@ document.addEventListener('DOMContentLoaded', () => {
     activeSearchQuery: null,
     activeMatchIndex: 0,
     searchResults: [],
-    currentSearchResultIndex: -1
+    currentSearchResultIndex: -1,
+    arVoice: localStorage.getItem('almasar_ar_voice') || '',
+    ttsRate: parseFloat(localStorage.getItem('almasar_tts_rate') || '0.95') || 0.95,
+    ttsSessionId: 0,
+    speakingScope: null // { type: 'featured' | 'subtopic' | 'card', id }
   };
+  let currentArabicUtterance = null;
+  const hikmahPlaylist = { active: false, list: [], index: 0, timer: null };
 
   // DOM Elements
   const chapterNavList = document.getElementById('chapterNavList');
@@ -196,6 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. Navigate to Chapter and Subtopic
   window.navigateTo = function(chIdx, sIdx, targetLayer = null) { return navigateTo(chIdx, sIdx, targetLayer); };
   function navigateTo(chIdx, sIdx, targetLayer = null) {
+    stopArabicSpeech();
     state.currentChapter = chIdx;
     state.currentSubtopic = sIdx;
 
@@ -631,9 +638,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="chapter-hikmah-title">
           <span>💎</span>
           <span>Mutiara Hikmah Topik Ini (${currentSubQuotes.length} Mutiara Emas)</span>
-          <button class="hikmah-card-btn" id="btnViewChapterHikmah" style="margin-left: auto; color: var(--gold-light); border-color: rgba(212, 175, 55, 0.4);">
-            Buka Semua Mutiara →
-          </button>
+          <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+            ${(currentSubQuotes[0].arabic || currentSubQuotes[0].quote_ar) ? '<button type="button" class="hikmah-card-btn" id="btnSpeakSubHikmah" title="Dengar bacaan teks Arab mutiara topik ini">🔊 Dengar Arab</button>' : ''}
+            <button type="button" class="hikmah-card-btn" id="btnViewChapterHikmah" style="color: var(--gold-light); border-color: rgba(212, 175, 55, 0.4);">
+              Buka Semua Mutiara →
+            </button>
+          </div>
         </div>
         <div style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main);">
           <span class="hikmah-speaker-pill" style="font-size: 0.78rem; margin-bottom: 6px;">👤 ${currentSubQuotes[0].speaker}</span>
@@ -642,6 +652,19 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
       contentBody.appendChild(chHikmahWrap);
 
+      const btnSpeakSub = chHikmahWrap.querySelector('#btnSpeakSubHikmah');
+      const subAr = (currentSubQuotes[0].arabic || currentSubQuotes[0].quote_ar || '').trim();
+      if (btnSpeakSub && subAr) {
+        btnSpeakSub.addEventListener('click', () => {
+          const sid = String(currentSubQuotes[0].id || 'sub0');
+          if (state.speakingScope && state.speakingScope.type === 'subtopic' && state.speakingScope.id === sid) {
+            stopArabicSpeech();
+            return;
+          }
+          hikmahPlaylist.active = false;
+          speakArabicText(subAr, { type: 'subtopic', id: sid });
+        });
+      }
       const btnViewAll = chHikmahWrap.querySelector('#btnViewChapterHikmah');
       if (btnViewAll) {
         btnViewAll.addEventListener('click', () => {
@@ -1050,6 +1073,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 8. Layer Switching (Lengkap vs Ringkasan vs Mutiara Hikmah)
   function setLayer(layerName) {
+    if (layerName !== state.layer) stopArabicSpeech();
     state.layer = layerName;
     localStorage.setItem('almasar_layer', layerName);
 
@@ -1374,8 +1398,350 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // MUTIARA HIKMAH DAKWAH (LAYER 3 LOGIC)
+  // ENJIN BACAAN ARAB FUSHA + MUTIARA HIKMAH DAKWAH (LAYER 3 LOGIC)
   // ==========================================================================
+  function getVoiceScore(v) {
+    const name = (v.name || '').toLowerCase();
+    const lang = (v.lang || '').toLowerCase().replace('_', '-');
+    const isOnline = /online|natural/.test(name);
+    if (/hamed/.test(name) && isOnline) return 1;
+    if (/zariyah|salma|shakir|bassel|hamdan|omar|layla/.test(name) && isOnline) return 2;
+    if (isOnline) return 3;
+    if (/maged|tarik|laila/.test(name)) return 4;
+    if (/google/.test(name)) return 5;
+    if (/hamed/.test(name)) return 6;
+    if (/naayf|zariyah|salma|shakir/.test(name)) return 7;
+    if (lang === 'ar-sa') return 8;
+    return 9;
+  }
+
+  function getArabicVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    return (window.speechSynthesis.getVoices() || [])
+      .filter(v => {
+        const lang = (v.lang || '').toLowerCase().replace('_', '-');
+        const name = (v.name || '').toLowerCase();
+        return lang.startsWith('ar') || /arabic|hamed|zariyah|shakir|naayf|tariq|salma/.test(name);
+      })
+      .sort((a, b) => getVoiceScore(a) - getVoiceScore(b));
+  }
+
+  function pickArabicVoice() {
+    const list = getArabicVoices();
+    if (!list.length) return null;
+    if (state.arVoice) {
+      const match = list.find(v => v.name === state.arVoice);
+      if (match) return match;
+    }
+    return list[0];
+  }
+
+  function stripTtsHarakat(text) {
+    return String(text || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+  }
+
+  function isBasmalahText(text) {
+    const plain = stripTtsHarakat(text).replace(/[^\u0621-\u064A\s]/g, '').trim();
+    return plain === 'بسم الله الرحمن الرحيم' || plain === 'بسم الله الرحمان الرحيم';
+  }
+
+  function cleanTtsArabic(raw, isOnlineNeural = false) {
+    let s = String(raw || '')
+      .replace(/\u0640\u0670/g, 'ا')
+      .replace(/\u0640\u0654/g, 'ئ')
+      .replace(/\u0640\u0655/g, 'إ')
+      .replace(/[\u0640\u0653\u06D6-\u06ED\u06DD﴿﴾۝«»*•\[\]()]/g, ' ')
+      .replace(/\u0671/g, '\u0627')
+      .replace(/إِلَ?\u0670ه/g, 'إِلَاه')
+      .replace(/\u0649\u0670/g, '\u0649')
+      .replace(/([\u064B-\u0650])\u0651/g, '\u0651$1')
+      .replace(/\u0627\u0644\u0631\u0651\u064E\u062D\u0652\u0645\u064E?\u0670\u0646([\u064E\u064F\u0650]?)/g, isOnlineNeural ? 'الرَّحْمَن$1' : 'الرَّحْمَان$1')
+      .replace(/\u064E?\u0670/g, '\u064E')
+      .replace(/\u0627\u064B/g, '\u064B\u0627')
+      .replace(/\.{2,}|…|—|–/g, '، ')
+      .replace(/([،؛:؟!.])([^\s])/g, '$1 $2')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (isBasmalahText(s)) {
+      s = isOnlineNeural
+        ? 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمْ.'
+        : 'بِسْمِ اللَّهِ الرَّحْمَانِ الرَّحِيمْ.';
+    }
+
+    if (!isOnlineNeural) {
+      s = s
+        .replace(/\u0629\u064B(?=\s+[\u0621-\u064A])/g, '\u062A\u064B\u0627')
+        .replace(/\u0629([\u064E\u064F\u0650\u064C\u064D])(?=\s+[\u0621-\u064A])/g, '\u062A$1');
+    }
+    return s;
+  }
+
+  function splitSpeechChunks(text, isOnlineNeural = false) {
+    const cleaned = cleanTtsArabic(text, isOnlineNeural);
+    if (!cleaned) return [];
+    const parts = cleaned.split(/(?<=[.!?؟،؛:])\s+/);
+    const out = [];
+    for (const p of parts) {
+      if (p.length <= 210) {
+        out.push(p);
+      } else {
+        let buf = '';
+        for (const w of p.split(' ')) {
+          if ((buf + ' ' + w).length > 200) {
+            if (buf) out.push(buf.trim());
+            buf = w;
+          } else {
+            buf = buf ? `${buf} ${w}` : w;
+          }
+        }
+        if (buf) out.push(buf.trim());
+      }
+    }
+    return out;
+  }
+
+  function clearHikmahPlaylistTimer() {
+    if (hikmahPlaylist.timer) {
+      clearTimeout(hikmahPlaylist.timer);
+      hikmahPlaylist.timer = null;
+    }
+  }
+
+  function syncHikmahAudioUI() {
+    const sc = state.speakingScope;
+    const featBtn = document.getElementById('btnSpeakFeaturedHikmah');
+    if (featBtn) {
+      const on = Boolean(sc && sc.type === 'featured');
+      featBtn.classList.toggle('speaking', on);
+      featBtn.innerHTML = on ? '<span>⏹</span><span>Henti Arab</span>' : '<span>🔊</span><span>Dengar Arab</span>';
+    }
+    const subBtn = document.getElementById('btnSpeakSubHikmah');
+    if (subBtn) {
+      const on = Boolean(sc && sc.type === 'subtopic');
+      subBtn.classList.toggle('speaking', on);
+      subBtn.textContent = on ? '⏹ Henti' : '🔊 Dengar Arab';
+    }
+    document.querySelectorAll('.hikmah-card[data-quote-id]').forEach(card => {
+      const qid = card.getAttribute('data-quote-id');
+      const on = Boolean(sc && sc.type === 'card' && String(sc.id) === String(qid));
+      card.classList.toggle('is-speaking', on);
+      const btn = card.querySelector('.btn-listen-card');
+      if (btn) {
+        btn.classList.toggle('speaking', on);
+        btn.innerHTML = on ? '<span>⏹</span><span>Henti</span>' : '<span>🔊</span><span>Dengar</span>';
+      }
+    });
+
+    const total = document.querySelectorAll('.hikmah-card[data-quote-id][data-has-ar="1"]').length;
+    const playAllBtn = document.getElementById('btnPlayAllHikmah');
+    const prevBtn = document.getElementById('btnPrevHikmahAudio');
+    const nextBtn = document.getElementById('btnNextHikmahAudio');
+    const statusEl = document.getElementById('hikmahAudioStatus');
+    if (playAllBtn) {
+      const active = hikmahPlaylist.active || Boolean(sc && sc.type === 'card');
+      playAllBtn.classList.toggle('speaking', active);
+      playAllBtn.textContent = active ? '⏹ Henti Bacaan' : `▶ Dengar Semua (${total})`;
+    }
+    if (prevBtn) prevBtn.disabled = !total;
+    if (nextBtn) nextBtn.disabled = !total;
+    if (statusEl) {
+      if (hikmahPlaylist.active && hikmahPlaylist.list.length) {
+        const cur = hikmahPlaylist.list[hikmahPlaylist.index];
+        statusEl.textContent = `Sedang membaca #${hikmahPlaylist.index + 1}/${hikmahPlaylist.list.length} (Mutiara #${cur.id})`;
+      } else if (sc && sc.type === 'card') {
+        statusEl.textContent = `Sedang membaca Mutiara #${sc.id}`;
+      } else {
+        statusEl.textContent = `${total} mutiara Arab bertasykil sedia didengar`;
+      }
+    }
+  }
+
+  function stopArabicSpeech() {
+    clearHikmahPlaylistTimer();
+    hikmahPlaylist.active = false;
+    state.ttsSessionId++;
+    state.speakingScope = null;
+    currentArabicUtterance = null;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    syncHikmahAudioUI();
+  }
+
+  function speakArabicText(arText, scope, onDone = null) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Pelayar ini tidak menyokong bacaan suara Arab.');
+      return;
+    }
+    const voice = pickArabicVoice();
+    if (!voice) {
+      showToast('Suara Arab (ar-SA) belum ditemui. Buka di Microsoft Edge atau aktifkan pek bahasa Arab Windows.');
+      return;
+    }
+    const synth = window.speechSynthesis;
+    const wasBusy = synth.speaking || synth.pending;
+    clearHikmahPlaylistTimer();
+    state.ttsSessionId++;
+    try { synth.cancel(); } catch (_) {}
+    try { if (synth.paused) synth.resume(); } catch (_) {}
+
+    const isOnlineNeural = /online|natural/i.test(voice.name || '');
+    const chunks = splitSpeechChunks(arText, isOnlineNeural);
+    if (!chunks.length) {
+      state.speakingScope = null;
+      syncHikmahAudioUI();
+      return;
+    }
+    const myId = state.ttsSessionId;
+    state.speakingScope = scope;
+    syncHikmahAudioUI();
+
+    let ci = 0;
+    const next = () => {
+      if (myId !== state.ttsSessionId || ci >= chunks.length) {
+        currentArabicUtterance = null;
+        if (myId === state.ttsSessionId) {
+          state.speakingScope = null;
+          syncHikmahAudioUI();
+          if (typeof onDone === 'function') onDone();
+        }
+        return;
+      }
+      const chunkText = chunks[ci++];
+      const u = new SpeechSynthesisUtterance(chunkText);
+      currentArabicUtterance = u;
+      u.voice = voice;
+      u.lang = voice.lang || 'ar-SA';
+      u.rate = isBasmalahText(chunkText) ? Math.min(state.ttsRate, 0.88) : state.ttsRate;
+      u.onend = next;
+      u.onerror = e => {
+        if (currentArabicUtterance === u) currentArabicUtterance = null;
+        if (myId !== state.ttsSessionId) return;
+        if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+        stopArabicSpeech();
+      };
+      try { if (synth.paused) synth.resume(); } catch (_) {}
+      synth.speak(u);
+    };
+    if (wasBusy) {
+      setTimeout(next, 60);
+    } else {
+      next();
+    }
+  }
+
+  function getPlayableHikmahItems() {
+    const out = [];
+    document.querySelectorAll('.hikmah-card[data-quote-id][data-has-ar="1"]').forEach(card => {
+      out.push({
+        id: card.getAttribute('data-quote-id'),
+        text: card.getAttribute('data-ar-text') || ''
+      });
+    });
+    return out;
+  }
+
+  function playHikmahPlaylistAt(pos) {
+    if (!hikmahPlaylist.list.length) return;
+    const bounded = Math.max(0, Math.min(pos, hikmahPlaylist.list.length - 1));
+    hikmahPlaylist.index = bounded;
+    const item = hikmahPlaylist.list[bounded];
+    const card = document.querySelector(`.hikmah-card[data-quote-id="${CSS.escape(String(item.id))}"]`);
+    if (card) {
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+    }
+    speakArabicText(item.text, { type: 'card', id: String(item.id) }, () => {
+      if (!hikmahPlaylist.active) return;
+      const nxt = hikmahPlaylist.index + 1;
+      if (nxt >= hikmahPlaylist.list.length) {
+        hikmahPlaylist.active = false;
+        syncHikmahAudioUI();
+        showToast('Selesai membacakan semua mutiara hikmah pilihan.');
+        return;
+      }
+      clearHikmahPlaylistTimer();
+      hikmahPlaylist.timer = setTimeout(() => {
+        if (hikmahPlaylist.active) playHikmahPlaylistAt(nxt);
+      }, 650);
+    });
+  }
+
+  function renderHikmahVoiceBar(barEl) {
+    const bar = barEl || document.getElementById('hikmahVoiceBar');
+    if (!bar) return;
+    if (!('speechSynthesis' in window)) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    const voices = getArabicVoices();
+    const chosen = pickArabicVoice();
+    const total = getPlayableHikmahItems().length;
+    const rateOpts = [0.85, 0.95, 1.1].map(r =>
+      `<option value="${r}" ${state.ttsRate === r ? 'selected' : ''}>${r === 0.85 ? 'Perlahan' : r === 0.95 ? 'Biasa' : 'Pantas'} (${r}x)</option>`
+    ).join('');
+    const voiceHtml = voices.length
+      ? `<span>🎙️ <strong>Suara Arab:</strong></span>
+         <select id="selMasarArVoice" aria-label="Pilih suara Arab">${voices.map(v => {
+           const lbl = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
+           const sel = chosen && v.name === chosen.name ? 'selected' : '';
+           return `<option value="${v.name.replace(/"/g, '&quot;')}" ${sel}>${lbl} (${v.lang})</option>`;
+         }).join('')}</select>
+         <select id="selMasarArRate" aria-label="Kelajuan bacaan">${rateOpts}</select>`
+      : '<span>ℹ️ Tip: Buka di Microsoft Edge atau aktifkan suara Arab (ar-SA) untuk bacaan Fusha.</span>';
+
+    bar.innerHTML = `
+      <div class="hikmah-voice-controls">
+        <button type="button" class="hikmah-card-btn" id="btnPrevHikmahAudio" title="Mutiara sebelumnya">⏮</button>
+        <button type="button" class="hikmah-card-btn" id="btnPlayAllHikmah" style="color:var(--gold-light);border-color:rgba(212,175,55,0.45);">▶ Dengar Semua (${total})</button>
+        <button type="button" class="hikmah-card-btn" id="btnNextHikmahAudio" title="Mutiara seterusnya">⏭</button>
+      </div>
+      <span class="hikmah-audio-status" id="hikmahAudioStatus"></span>
+      ${voiceHtml}
+    `;
+
+    document.getElementById('selMasarArVoice')?.addEventListener('change', e => {
+      state.arVoice = e.target.value;
+      localStorage.setItem('almasar_ar_voice', state.arVoice);
+    });
+    document.getElementById('selMasarArRate')?.addEventListener('change', e => {
+      state.ttsRate = Number(e.target.value) || 0.95;
+      localStorage.setItem('almasar_tts_rate', String(state.ttsRate));
+    });
+    document.getElementById('btnPlayAllHikmah')?.addEventListener('click', () => {
+      if (hikmahPlaylist.active || (state.speakingScope && state.speakingScope.type === 'card')) {
+        stopArabicSpeech();
+        return;
+      }
+      const list = getPlayableHikmahItems();
+      if (!list.length) {
+        showToast('Tiada teks Arab untuk dibacakan.');
+        return;
+      }
+      hikmahPlaylist.list = list;
+      hikmahPlaylist.active = true;
+      playHikmahPlaylistAt(0);
+    });
+    document.getElementById('btnPrevHikmahAudio')?.addEventListener('click', () => {
+      const list = getPlayableHikmahItems();
+      if (!list.length) return;
+      hikmahPlaylist.list = list;
+      const pos = hikmahPlaylist.active ? Math.max(0, hikmahPlaylist.index - 1) : 0;
+      hikmahPlaylist.active = true;
+      playHikmahPlaylistAt(pos);
+    });
+    document.getElementById('btnNextHikmahAudio')?.addEventListener('click', () => {
+      const list = getPlayableHikmahItems();
+      if (!list.length) return;
+      hikmahPlaylist.list = list;
+      const pos = hikmahPlaylist.active ? Math.min(list.length - 1, hikmahPlaylist.index + 1) : 0;
+      hikmahPlaylist.active = true;
+      playHikmahPlaylistAt(pos);
+    });
+    syncHikmahAudioUI();
+  }
+
   let currentFeaturedHikmahIndex = Math.floor(Math.random() * (allHikmahQuotes.length || 1));
   let activeHikmahCategory = 'all';
   let hikmahSearchQuery = '';
@@ -1414,6 +1780,12 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     wrap.appendChild(toolbarEl);
 
+    // 2b. Arabic TTS Voice & Playlist Bar
+    const voiceBarEl = document.createElement('div');
+    voiceBarEl.className = 'hikmah-voice-bar';
+    voiceBarEl.id = 'hikmahVoiceBar';
+    wrap.appendChild(voiceBarEl);
+
     // 3. Grid List of Quotes
     const gridEl = document.createElement('div');
     gridEl.className = 'hikmah-grid';
@@ -1422,15 +1794,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     container.appendChild(wrap);
 
-    // Render Featured Quote and Grid
+    // Render Featured Quote, Grid, and Voice Bar
     updateFeaturedCard(heroCardEl);
     updateHikmahGrid(gridEl);
+    renderHikmahVoiceBar(voiceBarEl);
 
     // Attach Search listener
     const searchInputEl = toolbarEl.querySelector('#hikmahSearchInput');
     searchInputEl.addEventListener('input', (e) => {
       hikmahSearchQuery = e.target.value.toLowerCase().trim();
       updateHikmahGrid(gridEl);
+      renderHikmahVoiceBar(voiceBarEl);
     });
 
     // Attach Filter Chips listeners
@@ -1440,6 +1814,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.classList.add('active');
         activeHikmahCategory = btn.getAttribute('data-cat');
         updateHikmahGrid(gridEl);
+        renderHikmahVoiceBar(voiceBarEl);
       });
     });
   }
@@ -1469,6 +1844,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <div class="hikmah-actions-row">
+        ${(item.arabic || item.quote_ar) ? '<button type="button" class="hikmah-action-btn hikmah-btn-secondary" id="btnSpeakFeaturedHikmah"><span>🔊</span><span>Dengar Arab</span></button>' : ''}
         <button class="hikmah-action-btn hikmah-btn-primary" id="btnNextRandomHikmah">
           <span>🔄</span>
           <span>Jana Hikmah Lain (Rawak)</span>
@@ -1485,6 +1861,19 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
 
     // Action button listeners
+    const btnSpeakFeat = cardEl.querySelector('#btnSpeakFeaturedHikmah');
+    const featAr = (item.arabic || item.quote_ar || '').trim();
+    if (btnSpeakFeat && featAr) {
+      btnSpeakFeat.addEventListener('click', () => {
+        if (state.speakingScope && state.speakingScope.type === 'featured') {
+          stopArabicSpeech();
+          return;
+        }
+        hikmahPlaylist.active = false;
+        speakArabicText(featAr, { type: 'featured', id: String(item.id || currentFeaturedHikmahIndex) });
+      });
+    }
+
     const btnNext = cardEl.querySelector('#btnNextRandomHikmah');
     if (btnNext) {
       btnNext.addEventListener('click', () => {
@@ -1555,12 +1944,19 @@ document.addEventListener('DOMContentLoaded', () => {
           <small>Sila cuba kata kunci lain atau pilih tab 'Semua'.</small>
         </div>
       `;
+      syncHikmahAudioUI();
       return;
     }
 
     filtered.forEach(item => {
       const card = document.createElement('div');
       card.className = 'hikmah-card';
+      const quoteId = String(item.id || '');
+      const arRaw = (item.arabic || item.quote_ar || '').trim();
+      card.setAttribute('data-quote-id', quoteId);
+      card.setAttribute('data-has-ar', arRaw ? '1' : '0');
+      if (arRaw) card.setAttribute('data-ar-text', arRaw);
+
       card.innerHTML = `
         <div>
           <div class="hikmah-card-top">
@@ -1574,17 +1970,32 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="hikmah-card-footer">
           <span class="hikmah-card-chapter" title="Buka bahagian ini">${item.chapterNumber}: ${item.subtopicTitle.length > 20 ? item.subtopicTitle.substring(0, 18) + '..' : item.subtopicTitle}</span>
           <div class="hikmah-card-actions">
-            <button class="hikmah-card-btn btn-copy-card" title="Salin kata hikmah ini">
+            ${arRaw ? '<button type="button" class="hikmah-card-btn btn-listen-card" title="Dengar bacaan teks Arab Fusha"><span>🔊</span><span>Dengar</span></button>' : ''}
+            <button type="button" class="hikmah-card-btn btn-copy-card" title="Salin kata hikmah ini">
               <span>📋</span>
               <span>Salin</span>
             </button>
-            <button class="hikmah-card-btn btn-read-card" title="Buka bahagian lengkap">
+            <button type="button" class="hikmah-card-btn btn-read-card" title="Buka bahagian lengkap">
               <span>📖</span>
               <span>Topik</span>
             </button>
           </div>
         </div>
       `;
+
+      // Listen listener (Arabic TTS)
+      const listenBtn = card.querySelector('.btn-listen-card');
+      if (listenBtn && arRaw) {
+        listenBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (state.speakingScope && state.speakingScope.type === 'card' && String(state.speakingScope.id) === quoteId) {
+            stopArabicSpeech();
+            return;
+          }
+          hikmahPlaylist.active = false;
+          speakArabicText(arRaw, { type: 'card', id: quoteId });
+        });
+      }
 
       // Copy listener
       card.querySelector('.btn-copy-card').addEventListener('click', () => {
@@ -1604,6 +2015,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       gridEl.appendChild(card);
     });
+    syncHikmahAudioUI();
   }
 
   function formatHikmahQuote(text) {
@@ -1957,6 +2369,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     output.push(...closeLists());
     return output.join('\n');
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.addEventListener('voiceschanged', () => {
+      if (state.layer === 'layer3') renderHikmahVoiceBar();
+    });
   }
 
   // Initial Boot

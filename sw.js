@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v98-tetralogi-kemuncak';
+const CACHE_NAME = 'almasar-v99-mutiara-238-tts-fasal73';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
