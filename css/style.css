@@ -4572,3 +4572,47 @@ textarea,
     padding: 1rem !important;
   }
 }
+
+/* ===== USUL-STYLE LIGHT/DARK BACKDROP ===== */
+html {
+  background: var(--bg-app);
+}
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('../images/hero-bg-dark.jpg') center top / cover no-repeat;
+  opacity: 0.62;
+  filter: saturate(1.04) brightness(0.95);
+}
+[data-theme="light"] body::before {
+  background-image: url('../images/hero-bg.jpg');
+  opacity: 0.50;
+  filter: none;
+}
+.app-sidebar {
+  background: color-mix(in srgb, var(--bg-sidebar) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.app-sidebar.open {
+  background: color-mix(in srgb, var(--bg-sidebar) 96%, transparent);
+}
+.hero-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+[data-theme="light"] .hero-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.84) 100%);
+}
+@media print {
+  body::before { display: none !important; }
+}
