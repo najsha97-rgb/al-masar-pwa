@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v104-baqarah';
+const CACHE_NAME = 'almasar-v105-bilingual';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
