@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v107-lightcontrast';
+const CACHE_NAME = 'almasar-v108-richcontrast';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
