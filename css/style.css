@@ -1469,12 +1469,13 @@ body {
 /* Reader Bottom Navigation */
 .reader-bottom-nav {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: stretch;
   justify-content: space-between;
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-card);
-  gap: 16px;
+  gap: 12px;
 }
 
 .nav-jump-btn {
@@ -1490,8 +1491,44 @@ body {
   transition: var(--transition);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  max-width: 48%;
+  flex: 1 1 180px;
+  max-width: 100%;
+}
+
+#prevSubBtn {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+#nextSubBtn {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.nav-jump-btn--home {
+  flex: 0 0 auto;
+  min-width: 120px;
+  justify-content: center;
+  text-align: center;
+  border-color: rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+@media (max-width: 640px) {
+  .reader-bottom-nav {
+    flex-direction: column;
+  }
+  .nav-jump-btn,
+  #prevSubBtn,
+  #nextSubBtn,
+  .nav-jump-btn--home {
+    width: 100%;
+    flex: none;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 .nav-jump-btn:hover:not(:disabled) {

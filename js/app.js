@@ -199,9 +199,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  function smartScrollToY(targetY) {
+    const clamped = Math.max(0, Math.round(targetY));
+    const dist = Math.abs(clamped - window.scrollY);
+    window.scrollTo({ top: clamped, behavior: dist > 2200 ? 'instant' : 'smooth' });
+  }
+
+  function scrollToReaderContainer() {
+    requestAnimationFrame(() => {
+      const header = document.querySelector('.app-header');
+      const headerH = header ? header.getBoundingClientRect().height : 68;
+      const anchor = readerContainer || document.getElementById('subtopicMainTitle');
+      if (anchor) {
+        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+        smartScrollToY(anchorTop - headerH - 12);
+      } else {
+        smartScrollToY(0);
+      }
+    });
+  }
+
+  function goHomeToFrontpage() {
+    stopArabicSpeech();
+    if (state.mobileNavOpen) {
+      toggleMobileNav(false);
+    }
+    navigateTo(0, 0, 'layer1', { scrollToTop: true, showHero: true });
+  }
+
   // 5. Navigate to Chapter and Subtopic
-  window.navigateTo = function(chIdx, sIdx, targetLayer = null) { return navigateTo(chIdx, sIdx, targetLayer); };
-  function navigateTo(chIdx, sIdx, targetLayer = null) {
+  window.navigateTo = function(chIdx, sIdx = 0, targetLayer = null, navOpts = {}) { return navigateTo(chIdx, sIdx, targetLayer, navOpts); };
+  function navigateTo(chIdx, sIdx = 0, targetLayer = null, navOpts = {}) {
     stopArabicSpeech();
     state.currentChapter = chIdx;
     state.currentSubtopic = sIdx;
@@ -212,6 +240,9 @@ document.addEventListener('DOMContentLoaded', () => {
       layerBtnLengkap.classList.toggle('active', targetLayer === 'layer1');
       layerBtnRingkasan.classList.toggle('active', targetLayer === 'layer2');
       if (layerBtnHikmah) layerBtnHikmah.classList.remove('active');
+      layerBtnLengkap.setAttribute('aria-selected', targetLayer === 'layer1');
+      layerBtnRingkasan.setAttribute('aria-selected', targetLayer === 'layer2');
+      if (layerBtnHikmah) layerBtnHikmah.setAttribute('aria-selected', 'false');
     }
     state.currentChapter = chIdx;
     state.currentSubtopic = sIdx;
@@ -244,7 +275,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderContent();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (navOpts && navOpts.showHero && heroCard) {
+      heroCard.style.display = 'block';
+    }
+    if (navOpts && navOpts.scrollToTop) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (!navOpts || !navOpts.skipScroll) {
+      scrollToReaderContainer();
+    }
   }
 
   // 6. Render Reader Content
@@ -2377,13 +2415,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const footerHomeBtn = document.getElementById('footerHomeBtn');
+  if (footerHomeBtn) {
+    footerHomeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      goHomeToFrontpage();
+    });
+  }
+  const brandHomeBtn = document.getElementById('brandHomeBtn');
+  if (brandHomeBtn) {
+    brandHomeBtn.style.cursor = 'pointer';
+    brandHomeBtn.addEventListener('click', (e) => {
+      if (mobileMenuBtn && (e.target === mobileMenuBtn || mobileMenuBtn.contains(e.target))) return;
+      goHomeToFrontpage();
+    });
+  }
+
   // Initial Boot
   renderSidebar();
   if (state.layer === 'layer3') {
     setLayer('layer3');
   } else {
     setLayer(state.layer);
-    navigateTo(0, 0);
+    navigateTo(0, 0, null, { skipScroll: true });
   }
 
 

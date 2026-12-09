@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v102-credit-persistent';
+const CACHE_NAME = 'almasar-v104-baqarah';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -14,7 +14,8 @@ const ASSETS_TO_CACHE = [
   './images/hero-bg-dark.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/favicon.png'
+  './icons/favicon.png',
+  './js/baqarah-player.js?v=1',
 ];
 
 self.addEventListener('install', (e) => {
@@ -40,6 +41,7 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.headers.has('range') || /\.mp3(\?|$)/i.test(e.request.url)) return;
   if (e.request.method !== 'GET') return;
 
   const url = new URL(e.request.url);
