@@ -4653,3 +4653,108 @@ body::before {
 @media print {
   body::before { display: none !important; }
 }
+
+
+/* ===== LIGHT MODE WCAG AA CONTRAST POLISH ===== */
+[data-theme="light"] .toast-notice {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #b45309;
+}
+[data-theme="light"] .brand-text .ar-badge {
+  color: #78350f !important;
+  -webkit-text-fill-color: #78350f !important;
+}
+[data-theme="light"] .sidebar-hikmah-promo,
+[data-theme="light"] .sidebar-peradaban-promo,
+[data-theme="light"] .sidebar-tarbiah-promo {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.9) 0%, rgba(209, 250, 229, 0.82) 100%) !important;
+  border-color: rgba(180, 83, 9, 0.45) !important;
+}
+[data-theme="light"] .hikmah-promo-title,
+[data-theme="light"] .peradaban-promo-title,
+[data-theme="light"] .tarbiah-promo-title {
+  color: #0f172a !important;
+}
+[data-theme="light"] .hikmah-promo-sub,
+[data-theme="light"] .peradaban-promo-sub,
+[data-theme="light"] .tarbiah-promo-sub {
+  color: #78350f !important;
+}
+[data-theme="light"] .hikmah-promo-badge,
+[data-theme="light"] .peradaban-promo-badge,
+[data-theme="light"] .tarbiah-promo-badge {
+  background: #0f172a !important;
+  color: #fef3c7 !important;
+}
+[data-theme="light"] .hero-badge {
+  background: rgba(180, 83, 9, 0.14);
+  border-color: rgba(146, 64, 14, 0.48);
+  color: #6b3b00;
+}
+[data-theme="light"] .hero-card > div:not(.hero-badge):not(.hero-stats),
+[data-theme="light"] .hero-ar-title,
+[data-theme="light"] .chapter-parent-title,
+[data-theme="light"] #chapterMainTitle,
+[data-theme="light"] .ch-nav-label-box small,
+[data-theme="light"] .chapter-hikmah-title,
+[data-theme="light"] .mode-indicator,
+[data-theme="light"] #activeModeBadge,
+[data-theme="light"] .fn-title-text h4,
+[data-theme="light"] .fn-total-pill,
+[data-theme="light"] .fn-islamic-star,
+[data-theme="light"] .prolog-center-bismillah,
+[data-theme="light"] .prolog-center-arabic,
+[data-theme="light"] .prolog-nav-note,
+[data-theme="light"] .prolog-nav-note em,
+[data-theme="light"] .prolog-jump-link,
+[data-theme="light"] .prolog-jump-link strong {
+  color: #78350f !important;
+}
+[data-theme="light"] .prolog-center-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(180, 83, 9, 0.38);
+}
+[data-theme="light"] :lang(ar),
+[data-theme="light"] [dir="rtl"],
+[data-theme="light"] .ar-quote,
+[data-theme="light"] .arabic-text,
+[data-theme="light"] .arabic-text-block,
+[data-theme="light"] .arabic-inline,
+[data-theme="light"] .arabic-ref-title,
+[data-theme="light"] .arabic-text-amiri-gold,
+[data-theme="light"] .ch-ar-title,
+[data-theme="light"] .summary-arabic-quote-box,
+[data-theme="light"] .summary-arabic-quote-box *,
+[data-theme="light"] .summary-ar-quote-card .ar-verse-line {
+  color: #6b3b00 !important;
+}
+[data-theme="light"] .stat-item strong,
+[data-theme="light"] #heroSubtopicsStat,
+[data-theme="light"] .fn-arabic-subtitle,
+[data-theme="light"] .hikmah-speaker-pill,
+[data-theme="light"] .summary-subheading-banner {
+  color: #065f46 !important;
+}
+[data-theme="light"] .subtopic-nav-btn.active-sub,
+[data-theme="light"] .subtopic-nav-btn.active-sub .subtopic-title-text,
+[data-theme="light"] .subtopic-nav-btn.active-sub .subtopic-num {
+  color: #075985 !important;
+}
+[data-theme="light"] .pdf-download-btn,
+[data-theme="light"] .pdf-download-btn .pdf-btn-icon,
+[data-theme="light"] .pdf-download-btn .pdf-btn-text {
+  color: #0f172a !important;
+}
+[data-theme="light"] .pdf-download-btn {
+  background: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
+}
+[data-theme="light"] .art-toggle-btn.active-art-btn {
+  background: #047857 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] {
+  --text-gold: #78350f;
+}
