@@ -26,7 +26,7 @@
   <link rel="icon" type="image/jpeg" href="./almasar_islamic_icon.jpg">
   <link rel="apple-touch-icon" href="./almasar_islamic_icon.jpg">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=20261209_v108_richcontrast">
+  <link rel="stylesheet" href="./css/style.css?v=20261209_v109_quiz5jenis">
 
   <!-- Google Fonts: Premium Manuscript Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -278,6 +278,9 @@ window.togglePeradabanModal = function(show) {
         <button class="layer-btn" id="btnLayerHikmah" role="tab" aria-selected="false">
           💎 <span>Mutiara Hikmah</span>
         </button>
+        <button class="layer-btn" id="btnLayerKuiz" role="tab" aria-selected="false">
+          📝 <span>Kuiz (115)</span>
+        </button>
         <button class="layer-btn" id="btnHeaderPeradaban" role="tab" aria-selected="false" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
           🌍 <span>Ummah Fadhilah &amp; PBI</span>
         </button>
@@ -386,6 +389,9 @@ window.togglePeradabanModal = function(show) {
         <div class="content-body" id="contentBody">
           <!-- Populated by JavaScript -->
         </div>
+
+        <!-- Chapter-End Interactive Quiz Hook -->
+        <div id="readerEndQuiz"></div>
 
         <!-- Bottom Navigation -->
         <nav class="reader-bottom-nav">
@@ -566,6 +572,17 @@ window.togglePeradabanModal = function(show) {
     </div>
   </div>
 
+  <!-- Modal Skema Jawapan Terkunci -->
+  <div class="search-results-overlay" id="quizLockModal" style="display:none;align-items:center;justify-content:center;" role="dialog" aria-modal="true" aria-labelledby="quizLockTitle">
+    <div class="quiz-lock-card">
+      <div class="quiz-lock-icon">🔒</div>
+      <h3 class="quiz-lock-title" id="quizLockTitle">Skema Jawapan Dikunci</h3>
+      <div class="quiz-lock-msg" id="quizLockMsg">Sila lengkapkan semua soalan dalam bahagian ini terlebih dahulu untuk membuka skema jawapan rasmi.</div>
+      <div class="quiz-lock-progress" id="quizLockProgress">0 / 0 dijawab</div>
+      <button type="button" class="fq-btn primary" id="quizLockCloseBtn">Faham &amp; Teruskan Kuiz</button>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-notice" id="toastNotice">
     <span id="toastIcon">ℹ️</span>
@@ -575,8 +592,9 @@ window.togglePeradabanModal = function(show) {
   <!-- Data Scripts (Offline Direct Access) -->
   <script src="./data/almasar_quotes.js?v=20261205_v99_mutiara_238_tts_fasal73"></script>
   <script src="./data/almasar_data.js?v=20261209_v106_clean"></script>
+  <script src="./data/almasar_quiz.js?v=20261209_v109_quiz5jenis"></script>
   <!-- Application Core Script -->
-  <script src="./js/app.js?v=20261209_v106_clean"></script>
+  <script src="./js/app.js?v=20261209_v109_quiz5jenis"></script>
 
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v108-richcontrast';
+const CACHE_NAME = 'almasar-v109-quiz5jenis';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS_TO_CACHE = [
   './data/almasar_data.js',
   './data/almasar_data.json',
   './data/almasar_quotes.js',
+  './data/almasar_quiz.js',
   './data/almasar_quotes.json',
   './almasar_islamic_icon.jpg',
   './manifest.json',
