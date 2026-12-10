@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v109-quiz5jenis-v2';
+const CACHE_NAME = 'almasar-v110-translit';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

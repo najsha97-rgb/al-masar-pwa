@@ -4,29 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="theme-color" content="#060e20">
-  <meta name="description" content="Aplikasi PWA Al-Masar (المَسَار) - Strategi, Polisi & Fiqh Perancangan Dakwah Harakah Islamiyah karya As-Syeikh Muhammad Ahmad ar-Rasyid rahimahullah.">
+  <meta name="description" content="Aplikasi PWA Al-Masār (المَسَار) - Strategi, Polisi & Fiqh Perancangan Dakwah Harakah Islāmiyyah karya Al-Syeikh Muḥammad Aḥmad al-Rāsyid raḥimahullāh.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Al-Masar | Fiqh Perancangan Dakwah</title>
+  <title>Al-Masār | Fiqh Perancangan Dakwah</title>
 
   <!-- Open Graph / Facebook / WhatsApp / Telegram Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://najsha97-rgb.github.io/al-masar-pwa/">
-  <meta property="og:title" content="Al-Masar | Fiqh Perancangan Dakwah">
-  <meta property="og:description" content="Aplikasi PWA Al-Masar (المَسَار) - Strategi, Polisi & Fiqh Perancangan Dakwah Harakah Islamiyah karya As-Syeikh Muhammad Ahmad ar-Rasyid rahimahullah.">
+  <meta property="og:title" content="Al-Masār | Fiqh Perancangan Dakwah">
+  <meta property="og:description" content="Aplikasi PWA Al-Masār (المَسَار) - Strategi, Polisi & Fiqh Perancangan Dakwah Harakah Islāmiyyah karya Al-Syeikh Muḥammad Aḥmad al-Rāsyid raḥimahullāh.">
   <meta property="og:image" content="https://najsha97-rgb.github.io/al-masar-pwa/almasar_islamic_icon.jpg">
 
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://najsha97-rgb.github.io/al-masar-pwa/">
-  <meta name="twitter:title" content="Al-Masar | Fiqh Perancangan Dakwah">
-  <meta name="twitter:description" content="Aplikasi PWA Al-Masar (المَسَار) - Strategi, Polisi & Fiqh Perancangan Dakwah Harakah Islamiyah karya As-Syeikh Muhammad Ahmad ar-Rasyid rahimahullah.">
+  <meta name="twitter:title" content="Al-Masār | Fiqh Perancangan Dakwah">
+  <meta name="twitter:description" content="Aplikasi PWA Al-Masār (المَسَار) - Strategi, Polisi & Fiqh Perancangan Dakwah Harakah Islāmiyyah karya Al-Syeikh Muḥammad Aḥmad al-Rāsyid raḥimahullāh.">
   <meta name="twitter:image" content="https://najsha97-rgb.github.io/al-masar-pwa/almasar_islamic_icon.jpg">
   
   <link rel="icon" type="image/jpeg" href="./almasar_islamic_icon.jpg">
   <link rel="apple-touch-icon" href="./almasar_islamic_icon.jpg">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=20261209_v109_quiz5jenis">
+  <link rel="stylesheet" href="./css/style.css?v=20261210_v110_translit">
 
   <!-- Google Fonts: Premium Manuscript Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -261,8 +261,8 @@ window.togglePeradabanModal = function(show) {
       </button>
       <img src="./almasar_islamic_icon.jpg" alt="Logo Al-Masar" class="brand-logo">
       <div class="brand-text">
-        <h1>AL-MASAR <span class="ar-badge">المَسَار</span></h1>
-        <div class="brand-subtitle">Fiqh Perancangan & Strategi Harakah Islamiyah</div>
+        <h1>AL-MASĀR <span class="ar-badge">المَسَار</span></h1>
+        <div class="brand-subtitle">Fiqh Perancangan & Strategi Harakah Islāmiyyah</div>
       </div>
     </div>
 
@@ -283,6 +283,9 @@ window.togglePeradabanModal = function(show) {
         </button>
         <button class="layer-btn" id="btnHeaderPeradaban" role="tab" aria-selected="false" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
           🌍 <span>Ummah Fadhilah &amp; PBI</span>
+        </button>
+        <button class="layer-btn" id="openTranslitBtn" role="button" aria-label="Buka Kaedah Transliterasi Arab–Rumi" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" onclick="openTranslitModal()">
+          <svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Transliterasi</span>
         </button>
       </div>
 
@@ -341,9 +344,9 @@ window.togglePeradabanModal = function(show) {
       <!-- Hero / Introduction Card -->
       <div class="hero-card" id="heroCard">
         <span class="hero-badge">— SIRI MENGHIDUPKAN FIQH DAKWAH —</span>
-        <h2 class="hero-title">AL-MASAR <span class="hero-ar-title">(المَسَار)</span></h2>
+        <h2 class="hero-title">AL-MASĀR <span class="hero-ar-title">(المَسَار)</span></h2>
         <p class="hero-desc">
-          Karya agung As-Syeikh Muhammad Ahmad Ar-Rasyid (رحمه الله) yang mengupas strategi, polisi, dan fiqh perancangan harakah Islamiyah merangkumi Polisi Luaran, Polisi Dalaman, dan Polisi Tarbawi.
+          Karya agung Al-Syeikh Muhammad Ahmad Ar-Rasyid (رحمه الله) yang mengupas strategi, polisi, dan fiqh perancangan harakah Islāmiyyah merangkumi Polisi Luaran, Polisi Dalaman, dan Polisi Tarbawi.
         </p>
         <div class="hero-stats">
           <div class="stat-item">
@@ -438,7 +441,7 @@ window.togglePeradabanModal = function(show) {
         <button class="icon-btn tarbiah-modal-close" id="btnClosePeradabanModal" onclick="closePeradabanModal()" aria-label="Tutup">✕</button>
       </div>
       <h3 class="peradaban-modal-title">Ummah Fadhilah &amp; Peradaban Baru Islam</h3>
-      <p class="peradaban-modal-subtitle">Sumbangan Kitab Al-Masār (As-Syeikh Muhammad Ahmad al-Rasyid) Sebagai Seni Bina Polisi Kenegaraan &amp; Perancangan Haraki</p>
+      <p class="peradaban-modal-subtitle">Sumbangan Kitab Al-Masār (Al-Syeikh Muḥammad Aḥmad al-Rāsyid) Sebagai Seni Bina Polisi Kenegaraan &amp; Perancangan Haraki</p>
 
       <!-- Pautan Fail Dokumen Sedia Digunakan (Word & PDF) -->
       <!-- Pautan Fail Dokumen PDF Sedia Digunakan (Satu Baris Sahaja) -->
@@ -473,7 +476,7 @@ window.togglePeradabanModal = function(show) {
             </div>
           </div>
           <p class="peradaban-desc-text">
-            Kitab <strong>Al-Masār</strong> (Landasan / Peta Jalan) merupakan karya kemuncak dalam tetralogi Syeikh al-Rasyid. Kitab ini tidak membicarakan hukum juz'ie, sebaliknya membina kerangka seni bina perancangan menyeluruh (<em>al-takhṭīṭ al-ijmālī</em>) bagi harakah Islam untuk beralih daripada sekadar gerakan kesedaran kepada pembina negara dan peneraju peradaban baru.
+            Kitab <strong>Al-Masār</strong> (Landasan / Peta Jalan) merupakan karya kemuncak dalam tetralogi Syeikh al-Rāsyid. Kitab ini tidak membicarakan hukum juz'ie, sebaliknya membina kerangka seni bina perancangan menyeluruh (<em>al-takhṭīṭ al-ijmālī</em>) bagi harakah Islam untuk beralih daripada sekadar gerakan kesedaran kepada pembina negara dan peneraju peradaban baru.
           </p>
           <p class="peradaban-desc-text" style="color:#cbd5e1; margin-top:0.5rem;">
             Ia menjawab persoalan terbesar 100 Tahun Pertama pasca-1924: Bagaimanakah menyatukan semula ILMU dan KUASA ke dalam sebuah sistem pentadbiran watan yang berdaulat, adil, dan berkat?
@@ -509,7 +512,7 @@ window.togglePeradabanModal = function(show) {
             </div>
           </div>
           <p class="peradaban-desc-text">
-            Polisi Luaran mengatur kedaulatan watan dan diplomasi serantau (Tonggak 6). Polisi Dalaman mengurus struktur Syura, Ahlul Halli wal 'Aqd, dan ekonomi berdaya tahan (Tonggak 4 &amp; 5). Polisi Tarbawi membina modal insan teknokrat dan ilmuan berjiwa da'i (Tonggak 7).
+            Polisi Luaran mengatur kedaulatan watan dan diplomasi serantau (Tonggak 6). Polisi Dalaman mengurus struktur Syura, Ahlul Halli wal 'Aqd, dan ekonomi berdaya tahan (Tonggak 4 &amp; 5). Polisi Tarbawi membina modal insan teknokrat dan ilmuan berjiwa da‘i (Tonggak 7).
           </p>
         </div>
 
@@ -583,6 +586,21 @@ window.togglePeradabanModal = function(show) {
     </div>
   </div>
 
+  <!-- Modal Kaedah Transliterasi -->
+  <div class="search-results-overlay" id="translitModal" style="display:none;align-items:center;justify-content:center;" role="dialog" aria-modal="true" aria-labelledby="translitModalTitle">
+    <div class="translit-modal-card">
+      <div class="translit-modal-head">
+        <div class="translit-modal-title" id="translitModalTitle">Kaedah Transliterasi Arab–Rumi Aplikasi</div>
+        <button type="button" class="fq-btn" id="closeTranslitModal" onclick="closeTranslitModal()" aria-label="Tutup Kaedah Transliterasi">✕</button>
+      </div>
+      <div class="translit-modal-body" id="translitModalBody"></div>
+      <div class="translit-modal-foot">
+        <span class="translit-foot-note">Piawaian Akademik · JAKIM / DBP — <em>Al-Masār</em></span>
+        <button type="button" class="fq-btn primary" id="footerCloseTranslitModal" onclick="closeTranslitModal()">✕ Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-notice" id="toastNotice">
     <span id="toastIcon">ℹ️</span>
@@ -590,11 +608,11 @@ window.togglePeradabanModal = function(show) {
   </div>
 
   <!-- Data Scripts (Offline Direct Access) -->
-  <script src="./data/almasar_quotes.js?v=20261205_v99_mutiara_238_tts_fasal73"></script>
-  <script src="./data/almasar_data.js?v=20261209_v106_clean"></script>
-  <script src="./data/almasar_quiz.js?v=20261209_v109_quiz5jenis"></script>
+  <script src="./data/almasar_quotes.js?v=20261210_v110_translit"></script>
+  <script src="./data/almasar_data.js?v=20261210_v110_translit"></script>
+  <script src="./data/almasar_quiz.js?v=20261210_v110_translit"></script>
   <!-- Application Core Script -->
-  <script src="./js/app.js?v=20261209_v109_quiz5jenis"></script>
+  <script src="./js/app.js?v=20261210_v110_translit"></script>
 
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>

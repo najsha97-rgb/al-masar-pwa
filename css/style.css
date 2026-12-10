@@ -5383,3 +5383,26 @@ body::before {
   color: var(--text-muted);
   margin-top: 2px;
 }
+.translit-modal-card { max-width: 860px; width: 95%; max-height: 90vh; background: var(--bg-card); border: 2px solid var(--gold-primary); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55); color: var(--text-main); }
+.translit-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-input); }
+.translit-modal-title { font-family: 'Outfit', sans-serif; font-size: 1.08rem; font-weight: 800; color: var(--text-gold); }
+.translit-modal-body { overflow-y: auto; flex: 1 1 auto; padding: 16px 18px; display: grid; gap: 1rem; }
+.translit-modal-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--border-subtle); background: var(--bg-input); }
+.translit-foot-note { font-size: 0.82rem; color: var(--text-muted); }
+.translit-intro { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-input); }
+.translit-intro h2 { margin: 0 0 4px; font-size: 1rem; color: var(--text-gold); }
+.translit-intro-p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--text-main); }
+.translit-section-title { margin: 0 0 8px; font-size: 0.94rem; font-weight: 800; color: var(--text-gold); }
+.translit-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.translit-table-wrap { overflow-x: auto; border-radius: 11px; border: 1px solid var(--border-subtle); background: var(--bg-card); }
+.translit-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; color: var(--text-main); }
+.translit-table th, .translit-table td { padding: 7px 10px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
+.translit-table thead th { background: var(--bg-input); color: var(--text-gold); font-weight: 700; font-size: 0.8rem; }
+.translit-table tbody tr:last-child td { border-bottom: none; }
+.translit-ar-glyph { font-family: 'Amiri', serif; font-size: 1.15rem; font-weight: 700; color: var(--text-gold); }
+.translit-rumi-code { display: inline-block; padding: 2px 7px; border-radius: 6px; background: rgba(250, 204, 21, 0.16); color: #fde68a; font-weight: 700; font-family: Georgia, serif; }
+[data-theme="light"] .translit-modal-card { background: #ffffff; color: #0f172a; }
+[data-theme="light"] .translit-modal-head, [data-theme="light"] .translit-modal-foot, [data-theme="light"] .translit-intro, [data-theme="light"] .translit-table thead th { background: #f8fafc; }
+[data-theme="light"] .translit-table-wrap { background: #ffffff; }
+[data-theme="light"] .translit-rumi-code { background: rgba(217, 119, 6, 0.14); color: #78350f; }
+.translit-rules-list { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 6px; font-size: 0.87rem; line-height: 1.58; color: var(--text-main); }
