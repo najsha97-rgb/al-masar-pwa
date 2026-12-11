@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v110-translit';
+const CACHE_NAME = 'almasar-v110-translit-tablet';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

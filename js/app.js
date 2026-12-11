@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
         subBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           navigateTo(chIdx, sIdx);
-          if (window.innerWidth <= 900) {
+          if (window.innerWidth <= 1024) {
             toggleMobileNav(false);
           }
         });
