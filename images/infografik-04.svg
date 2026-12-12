@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06122B"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="620" rx="16" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="932" height="592" rx="12" fill="none" stroke="#C8A55B" stroke-width="1.5" stroke-opacity="0.85"/>
+  <rect x="14" y="14" width="932" height="130" rx="12" fill="url(#headGrad)"/>
+  <text x="42" y="45" font-family="system-ui, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FDE68A" letter-spacing="1.2">BAB 8–10 · REKRUTMEN &amp; PENEMBUSAN</text>
+  <text x="42" y="79" font-family="Georgia, serif" font-size="24.5" font-weight="700" fill="#FFFFFF">Seni Tajmī‘, Iṣṭifā’ &amp; Penembusan Sosial</text>
+  <text x="42" y="108" font-family="system-ui, Segoe UI, sans-serif" font-size="13" fill="#E0F2FE">Kaedah psikologi dakwah mendekati mad‘ū, menyaring kader teras dan menembusi seluruh lapisan.</text>
+  <text x="918" y="48" text-anchor="end" font-family="Amiri, Traditional Arabic, serif" font-size="21" font-weight="700" fill="#FDE68A">فُنُونُ التَّجْمِيعِ وَفِقْهُ الاصْطِفَاءِ</text>
+  <g>
+    <rect x="42.0" y="165.0" width="428.0" height="185.5" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="42.0" y="165.0" width="6" height="185.5" rx="3" fill="#D97706"/>
+    <text x="60.0" y="190.0" font-family="system-ui, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#B45309" letter-spacing="0.8">BAB 8 · 10 KAEDAH TAJMĪ‘</text>
+    <text x="60.0" y="214.0" font-family="Georgia, serif" font-size="15.2" font-weight="700" fill="#0C2D57">Menyempurnakan Modal Tarbawi Mad‘ū</text>
+    <text x="60.0" y="239.0" font-family="system-ui, Segoe UI, sans-serif" font-size="12.2" fill="#1E293B"><tspan x="60" dy="0">Mulakan mengikut keupayaan mad‘ū, beri</tspan><tspan x="60" dy="18.5">risalah pemula, elak konflik terburu-buru,</tspan><tspan x="60" dy="18.5">imbang aktivisme dengan iktikaf masjid.</tspan></text>
+  </g>
+  <g>
+    <rect x="490.0" y="165.0" width="428.0" height="185.5" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="490.0" y="165.0" width="6" height="185.5" rx="3" fill="#D97706"/>
+    <text x="508.0" y="190.0" font-family="system-ui, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#B45309" letter-spacing="0.8">BAB 9 · FIQH AL-IṢṬIFĀ’</text>
+    <text x="508.0" y="214.0" font-family="Georgia, serif" font-size="15.2" font-weight="700" fill="#0C2D57">Pemanah Mendahului Anak Panah</text>
+    <text x="508.0" y="239.0" font-family="system-ui, Segoe UI, sans-serif" font-size="12.2" fill="#1E293B"><tspan x="508" dy="0">Kualiti emas dan uranium mengatasi kuantiti;</tspan><tspan x="508" dy="18.5">susun kader mengikut orbit kepakaran serta</tspan><tspan x="508" dy="18.5">hormati peranan barisan sokongan (sāqah).</tspan></text>
+  </g>
+  <g>
+    <rect x="42.0" y="366.5" width="428.0" height="185.5" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="42.0" y="366.5" width="6" height="185.5" rx="3" fill="#D97706"/>
+    <text x="60.0" y="391.5" font-family="system-ui, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#B45309" letter-spacing="0.8">BAB 10 · 4 KEWAJIPAN SOSIAL</text>
+    <text x="60.0" y="415.5" font-family="Georgia, serif" font-size="15.2" font-weight="700" fill="#0C2D57">Islah Persekitaran, Desa, Wanita &amp; Tunas</text>
+    <text x="60.0" y="440.5" font-family="system-ui, Segoe UI, sans-serif" font-size="12.2" fill="#1E293B"><tspan x="60" dy="0">Menyiapkan iklim sosial yang subur, turun</tspan><tspan x="60" dy="18.5">ke medan luar bandar (al-madad al-rīfī),</tspan><tspan x="60" dy="18.5">memberdaya wanita dan tunas muda.</tspan></text>
+  </g>
+  <g>
+    <rect x="490.0" y="366.5" width="428.0" height="185.5" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="490.0" y="366.5" width="6" height="185.5" rx="3" fill="#D97706"/>
+    <text x="508.0" y="391.5" font-family="system-ui, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#B45309" letter-spacing="0.8">BAB 10–11 · KETULENAN &amp; TAKMĪL</text>
+    <text x="508.0" y="415.5" font-family="Georgia, serif" font-size="15.2" font-weight="700" fill="#0C2D57">Osmosis Tarbawi &amp; Kampus Peleburan</text>
+    <text x="508.0" y="440.5" font-family="system-ui, Segoe UI, sans-serif" font-size="12.2" fill="#1E293B"><tspan x="508" dy="0">Menjaga kemurnian akidah daripada bidaah,</tspan><tspan x="508" dy="18.5">merapatkan jurang tahap ahli melalui kampus,</tspan><tspan x="508" dy="18.5">dan muzakarah penilaian penggal.</tspan></text>
+  </g>
+  <line x1="42" y1="572" x2="918" y2="572" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="42" y="593" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#1E3A5F">Kitab Al-Masār · Karya Al-Syeikh Muḥammad Aḥmad al-Rāsyid raḥimahullāh</text>
+  <text x="918" y="593" text-anchor="end" font-family="system-ui, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0C2D57">Web-PWA · @Nagieb.SY</text>
+</svg>

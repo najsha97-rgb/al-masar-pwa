@@ -99,7 +99,6 @@ window.ALMASAR_QUIZ_GROUPS = [
     ]
   }
 ];
-
 window.ALMASAR_QUIZ = [
   {
     "groupId": "g1",
@@ -1680,7 +1679,7 @@ window.ALMASAR_QUIZ = [
       "Mengharamkan ijtihad baharu dan mengehadkan saluran dakwah kepada lisan semata",
       "Memupuk ijtihad kepimpinan yang fleksibel, mengisytiharkan identiti politik jemaah, melonggarkan syarat keanggotaan terbuka, menyesuaikan pengkhususan/sarana komprehensif, dan memperbaharui tarbiah komunikasi politik",
       "Membubarkan tarbiah iman dan menukarkan jemaah kepada parti sekular sepenuhnya",
-      "Melarang fuqahā’' daripada menyentuh hal ehwal kepimpinan politik umat"
+      "Melarang fuqahā’ daripada menyentuh hal ehwal kepimpinan politik umat"
     ],
     "ans": 1,
     "exp": "Lima Prinsip Bab 16 menggerakkan jemaah daripada kerangka sempit ke pentas pembinaan massa dengan fleksibiliti ijtihad dan sarana menyeluruh."
@@ -1688,7 +1687,7 @@ window.ALMASAR_QUIZ = [
   {
     "groupId": "g9",
     "type": "single",
-    "topic": "Bab 16: Para Fuqahā’' Pemimpin Politik & \"Golongan yang Baik Amat Ramai\"",
+    "topic": "Bab 16: Para Fuqahā’ Pemimpin Politik & \"Golongan yang Baik Amat Ramai\"",
     "q": "Apakah pesan psikologi Bab 16 di sebalik seruan \"Bertenanglah, Kerana Golongan yang Baik Amat Ramai\"?",
     "opts": [
       "Pendakwah boleh bersikap eksklusif memandang serong masyarakat luar",

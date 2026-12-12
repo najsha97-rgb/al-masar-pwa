@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v110-translit-tablet';
+const CACHE_NAME = 'almasar-v111-dwibahasa-extras';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -9,10 +9,17 @@ const ASSETS_TO_CACHE = [
   './data/almasar_quotes.js',
   './data/almasar_quiz.js',
   './data/almasar_quotes.json',
+  './data/almasar_extras.js',
   './almasar_islamic_icon.jpg',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
+  './images/infografik-01.svg',
+  './images/infografik-02.svg',
+  './images/infografik-03.svg',
+  './images/infografik-04.svg',
+  './images/infografik-05.svg',
+  './images/infografik-06.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/favicon.png',

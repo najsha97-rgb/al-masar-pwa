@@ -21,7 +21,7 @@ const ALMASAR_QUOTES = [
     "chapterTitle": "Dasar-Dasar Perancangan Dakwah",
     "subtopicId": "c1_s3",
     "subtopicTitle": "Jalan Yang Unik",
-    "speaker": "Abu al-Dardā’' RA",
+    "speaker": "Abu al-Dardā’ RA",
     "quote": "« أَيُّهَا النَّاسُ! اعْمَلُوا صَالِحًا قَبْلَ الغَزْوِ، فَإِنَّمَا تُقَاتِلُونَ النَّاسَ بِأَعْمَالِكُمْ »\n\n“Wahai sekalian manusia! Beramal solehlah kamu sebelum turun berperang, kerana sesungguhnya kamu memerangi manusia berbekalkan amalan-amalan kamu!”\n\n⚔️ Fiqh Haraki: Bekalan amal soleh mendahului persediaan fizikal: kesucian rohani dan amalan batin menentukan natijah kemenangan di medan pertarungan.",
     "category": "rasyid",
     "id": 2,
@@ -31,7 +31,7 @@ const ALMASAR_QUOTES = [
     "quote_ar": "أَيُّهَا النَّاسُ! اعْمَلُوا صَالِحًا قَبْلَ الغَزْوِ، فَإِنَّمَا تُقَاتِلُونَ النَّاسَ بِأَعْمَالِكُمْ",
     "translation": "Wahai sekalian manusia! Beramal solehlah kamu sebelum turun berperang, kerana sesungguhnya kamu memerangi manusia berbekalkan amalan-amalan kamu!",
     "dimensi": "Bekalan amal soleh mendahului persediaan fizikal: kesucian rohani dan amalan batin menentukan natijah kemenangan di medan pertarungan.",
-    "fullText": "« أَيُّهَا النَّاسُ! اعْمَلُوا صَالِحًا قَبْلَ الغَزْوِ، فَإِنَّمَا تُقَاتِلُونَ النَّاسَ بِأَعْمَالِكُمْ »\n\n“Wahai sekalian manusia! Beramal solehlah kamu sebelum turun berperang, kerana sesungguhnya kamu memerangi manusia berbekalkan amalan-amalan kamu!”\n\n⚔️ Fiqh Haraki: Bekalan amal soleh mendahului persediaan fizikal: kesucian rohani dan amalan batin menentukan natijah kemenangan di medan pertarungan.\n\n— Abu al-Dardā’' RA (Mukadimah: Dasar-Dasar Perancangan Dakwah)"
+    "fullText": "« أَيُّهَا النَّاسُ! اعْمَلُوا صَالِحًا قَبْلَ الغَزْوِ، فَإِنَّمَا تُقَاتِلُونَ النَّاسَ بِأَعْمَالِكُمْ »\n\n“Wahai sekalian manusia! Beramal solehlah kamu sebelum turun berperang, kerana sesungguhnya kamu memerangi manusia berbekalkan amalan-amalan kamu!”\n\n⚔️ Fiqh Haraki: Bekalan amal soleh mendahului persediaan fizikal: kesucian rohani dan amalan batin menentukan natijah kemenangan di medan pertarungan.\n\n— Abu al-Dardā’ RA (Mukadimah: Dasar-Dasar Perancangan Dakwah)"
   },
   {
     "chapterNumber": "Mukadimah",
@@ -157,7 +157,7 @@ const ALMASAR_QUOTES = [
     "chapterTitle": "Kesan-Kesan Yang Memimpin",
     "subtopicId": "c2_s2",
     "subtopicTitle": "Bahkan Ia adalah Kemunduran Yang Sudah Lama",
-    "speaker": "Ibn al-Qayyim",
+    "speaker": "Ibnu al-Qayyim",
     "quote": "« إِنَّ أَهْلَ البَاطِلِ قَدِ اجْتَمَعُوا وَأَسَّسُوا، فَلَا يَغْلِبُهُمْ أَهْلُ الحَقِّ إِلَّا بِصَفٍّ مُتَرَاصٍّ وَعَمَلٍ مُؤَسَّسٍ مُحْكَمٍ »\n\n“Sesungguhnya para pendukung kebatilan telah pun berhimpun dan membina asas-asas institusi mereka; maka para pendukung kebenaran sekali-kali tidak akan dapat mengalahkan mereka melainkan dengan saf yang tersusun rapi dan amal kerja berinstitusi yang kukuh teguh!”\n\n⚔️ Fiqh Haraki: Tuntutan amal berinstitusi: kebatilan yang terancang dan bersekutu hanya dapat ditumbangkan oleh jemaah kebenaran yang tersusun kemas.",
     "category": "salaf",
     "id": 10,
@@ -167,7 +167,7 @@ const ALMASAR_QUOTES = [
     "quote_ar": "إِنَّ أَهْلَ البَاطِلِ قَدِ اجْتَمَعُوا وَأَسَّسُوا، فَلَا يَغْلِبُهُمْ أَهْلُ الحَقِّ إِلَّا بِصَفٍّ مُتَرَاصٍّ وَعَمَلٍ مُؤَسَّسٍ مُحْكَمٍ",
     "translation": "Sesungguhnya para pendukung kebatilan telah pun berhimpun dan membina asas-asas institusi mereka; maka para pendukung kebenaran sekali-kali tidak akan dapat mengalahkan mereka melainkan dengan saf yang tersusun rapi dan amal kerja berinstitusi yang kukuh teguh!",
     "dimensi": "Tuntutan amal berinstitusi: kebatilan yang terancang dan bersekutu hanya dapat ditumbangkan oleh jemaah kebenaran yang tersusun kemas.",
-    "fullText": "« إِنَّ أَهْلَ البَاطِلِ قَدِ اجْتَمَعُوا وَأَسَّسُوا، فَلَا يَغْلِبُهُمْ أَهْلُ الحَقِّ إِلَّا بِصَفٍّ مُتَرَاصٍّ وَعَمَلٍ مُؤَسَّسٍ مُحْكَمٍ »\n\n“Sesungguhnya para pendukung kebatilan telah pun berhimpun dan membina asas-asas institusi mereka; maka para pendukung kebenaran sekali-kali tidak akan dapat mengalahkan mereka melainkan dengan saf yang tersusun rapi dan amal kerja berinstitusi yang kukuh teguh!”\n\n⚔️ Fiqh Haraki: Tuntutan amal berinstitusi: kebatilan yang terancang dan bersekutu hanya dapat ditumbangkan oleh jemaah kebenaran yang tersusun kemas.\n\n— Ibn al-Qayyim (Bab 1: Kesan-Kesan Yang Memimpin)"
+    "fullText": "« إِنَّ أَهْلَ البَاطِلِ قَدِ اجْتَمَعُوا وَأَسَّسُوا، فَلَا يَغْلِبُهُمْ أَهْلُ الحَقِّ إِلَّا بِصَفٍّ مُتَرَاصٍّ وَعَمَلٍ مُؤَسَّسٍ مُحْكَمٍ »\n\n“Sesungguhnya para pendukung kebatilan telah pun berhimpun dan membina asas-asas institusi mereka; maka para pendukung kebenaran sekali-kali tidak akan dapat mengalahkan mereka melainkan dengan saf yang tersusun rapi dan amal kerja berinstitusi yang kukuh teguh!”\n\n⚔️ Fiqh Haraki: Tuntutan amal berinstitusi: kebatilan yang terancang dan bersekutu hanya dapat ditumbangkan oleh jemaah kebenaran yang tersusun kemas.\n\n— Ibnu al-Qayyim (Bab 1: Kesan-Kesan Yang Memimpin)"
   },
   {
     "chapterNumber": "Bab 1",
@@ -225,7 +225,7 @@ const ALMASAR_QUOTES = [
     "chapterTitle": "Cakupan Himmah Yang Tinggi",
     "subtopicId": "c3_s2",
     "subtopicTitle": "Kemenangan Mukmin Yang Memaksa",
-    "speaker": "Ibn al-Qayyim",
+    "speaker": "Ibnu al-Qayyim",
     "quote": "« مِنْ أَعْظَمِ مَكَايِدِ الشَّيْطَانِ أَنْ يَشْغَلَ رِجَالَ التَّخْطِيطِ بِالعَمَلِ المَفْضُولِ عَنِ العَمَلِ الفَاضِلِ ذِي الأَثَرِ الأَعْظَمِ »\n\n“Antara sebesar-besar tipu daya syaitan ialah menyibukkan rijal perancang dengan amalan yang kurang utama (mafdhul) sehingga mengabaikan amalan yang lebih utama (fadhil) yang memiliki impak yang paling agung.”\n\n⚔️ Fiqh Haraki: Fiqh Aulawiyat perancangan: syaitan memerangkap perancang dakwah dengan amalan remeh agar mereka terlepas agenda strategik yang membawa maslahat terbesar.",
     "category": "salaf",
     "id": 14,
@@ -235,7 +235,7 @@ const ALMASAR_QUOTES = [
     "quote_ar": "مِنْ أَعْظَمِ مَكَايِدِ الشَّيْطَانِ أَنْ يَشْغَلَ رِجَالَ التَّخْطِيطِ بِالعَمَلِ المَفْضُولِ عَنِ العَمَلِ الفَاضِلِ ذِي الأَثَرِ الأَعْظَمِ",
     "translation": "Antara sebesar-besar tipu daya syaitan ialah menyibukkan rijal perancang dengan amalan yang kurang utama (mafdhul) sehingga mengabaikan amalan yang lebih utama (fadhil) yang memiliki impak yang paling agung.",
     "dimensi": "Fiqh Aulawiyat perancangan: syaitan memerangkap perancang dakwah dengan amalan remeh agar mereka terlepas agenda strategik yang membawa maslahat terbesar.",
-    "fullText": "« مِنْ أَعْظَمِ مَكَايِدِ الشَّيْطَانِ أَنْ يَشْغَلَ رِجَالَ التَّخْطِيطِ بِالعَمَلِ المَفْضُولِ عَنِ العَمَلِ الفَاضِلِ ذِي الأَثَرِ الأَعْظَمِ »\n\n“Antara sebesar-besar tipu daya syaitan ialah menyibukkan rijal perancang dengan amalan yang kurang utama (mafdhul) sehingga mengabaikan amalan yang lebih utama (fadhil) yang memiliki impak yang paling agung.”\n\n⚔️ Fiqh Haraki: Fiqh Aulawiyat perancangan: syaitan memerangkap perancang dakwah dengan amalan remeh agar mereka terlepas agenda strategik yang membawa maslahat terbesar.\n\n— Ibn al-Qayyim (Bab 2: Cakupan Himmah Yang Tinggi)"
+    "fullText": "« مِنْ أَعْظَمِ مَكَايِدِ الشَّيْطَانِ أَنْ يَشْغَلَ رِجَالَ التَّخْطِيطِ بِالعَمَلِ المَفْضُولِ عَنِ العَمَلِ الفَاضِلِ ذِي الأَثَرِ الأَعْظَمِ »\n\n“Antara sebesar-besar tipu daya syaitan ialah menyibukkan rijal perancang dengan amalan yang kurang utama (mafdhul) sehingga mengabaikan amalan yang lebih utama (fadhil) yang memiliki impak yang paling agung.”\n\n⚔️ Fiqh Haraki: Fiqh Aulawiyat perancangan: syaitan memerangkap perancang dakwah dengan amalan remeh agar mereka terlepas agenda strategik yang membawa maslahat terbesar.\n\n— Ibnu al-Qayyim (Bab 2: Cakupan Himmah Yang Tinggi)"
   },
   {
     "chapterNumber": "Bab 2",
@@ -531,7 +531,7 @@ const ALMASAR_QUOTES = [
     "chapterTitle": "Ilmu Pemilihan (Fiqh al-Istifa')",
     "subtopicId": "c10_s7",
     "subtopicTitle": "Tentera Bahagian Pertahanan",
-    "speaker": "Ibn Qutaibah ad-Dainuri",
+    "speaker": "Ibnu Qutaibah ad-Dainuri",
     "quote": "« مَعْرِفَةُ أَنْسَابِ النَّاسِ وَطَبَائِعِ القَبَائِلِ سِلَاحٌ لِلدَّاعِيَةِ يَفْتَحُ بِهِ مَغَالِيقَ النُّفُوسِ وَيُحْسِنُ بِهِ تَنْزِيلَ الخِطَابِ »\n\n“Mengetahui keturunan (nasab) manusia dan tabi'at kabilah-kabilah adalah senjata bagi seorang da‘i, yang dengannya dia membuka pintu-pintu jiwa yang terkunci rapat dan menyampaikan wacana seruan dengan sebaik-baiknya.”\n\n⚔️ Fiqh Haraki: Kefahaman sosiologi medan: mengenali latar belakang adat resam dan psikologi masyarakat memudahkan pendekatan dakwah yang menyentuh hati.",
     "category": "rasyid",
     "id": 32,
@@ -541,7 +541,7 @@ const ALMASAR_QUOTES = [
     "quote_ar": "مَعْرِفَةُ أَنْسَابِ النَّاسِ وَطَبَائِعِ القَبَائِلِ سِلَاحٌ لِلدَّاعِيَةِ يَفْتَحُ بِهِ مَغَالِيقَ النُّفُوسِ وَيُحْسِنُ بِهِ تَنْزِيلَ الخِطَابِ",
     "translation": "Mengetahui keturunan (nasab) manusia dan tabi'at kabilah-kabilah adalah senjata bagi seorang da‘i, yang dengannya dia membuka pintu-pintu jiwa yang terkunci rapat dan menyampaikan wacana seruan dengan sebaik-baiknya.",
     "dimensi": "Kefahaman sosiologi medan: mengenali latar belakang adat resam dan psikologi masyarakat memudahkan pendekatan dakwah yang menyentuh hati.",
-    "fullText": "« مَعْرِفَةُ أَنْسَابِ النَّاسِ وَطَبَائِعِ القَبَائِلِ سِلَاحٌ لِلدَّاعِيَةِ يَفْتَحُ بِهِ مَغَالِيقَ النُّفُوسِ وَيُحْسِنُ بِهِ تَنْزِيلَ الخِطَابِ »\n\n“Mengetahui keturunan (nasab) manusia dan tabi'at kabilah-kabilah adalah senjata bagi seorang da‘i, yang dengannya dia membuka pintu-pintu jiwa yang terkunci rapat dan menyampaikan wacana seruan dengan sebaik-baiknya.”\n\n⚔️ Fiqh Haraki: Kefahaman sosiologi medan: mengenali latar belakang adat resam dan psikologi masyarakat memudahkan pendekatan dakwah yang menyentuh hati.\n\n— Ibn Qutaibah ad-Dainuri (Bab 9: Ilmu Pemilihan (Fiqh al-Istifa'))"
+    "fullText": "« مَعْرِفَةُ أَنْسَابِ النَّاسِ وَطَبَائِعِ القَبَائِلِ سِلَاحٌ لِلدَّاعِيَةِ يَفْتَحُ بِهِ مَغَالِيقَ النُّفُوسِ وَيُحْسِنُ بِهِ تَنْزِيلَ الخِطَابِ »\n\n“Mengetahui keturunan (nasab) manusia dan tabi'at kabilah-kabilah adalah senjata bagi seorang da‘i, yang dengannya dia membuka pintu-pintu jiwa yang terkunci rapat dan menyampaikan wacana seruan dengan sebaik-baiknya.”\n\n⚔️ Fiqh Haraki: Kefahaman sosiologi medan: mengenali latar belakang adat resam dan psikologi masyarakat memudahkan pendekatan dakwah yang menyentuh hati.\n\n— Ibnu Qutaibah ad-Dainuri (Bab 9: Ilmu Pemilihan (Fiqh al-Istifa'))"
   },
   {
     "chapterNumber": "Bab 10",
@@ -709,7 +709,7 @@ const ALMASAR_QUOTES = [
     "speaker": "Imam Ahmad bin Hanbal",
     "quote": "« مَا أَحْوَجَ النَّاسَ إِلَى قَاصٍّ صَدُوقٍ يُذَكِّرُهُمْ بِاللَّهِ وَيُحْيِي فِي صُدُورِهِمْ أَمْجَادَ الإِيمَانِ! »\n\n“Alangkah sangat berhajatnya manusia kepada seorang pencerita yang benar, yang mengingatkan mereka kepada Allah dan menghidupkan kembali di dalam dada-dada mereka kemegahan keimanan!”\n\n⚔️ Fiqh Haraki: Seni penceritaan dakwah: membangkitkan kesedaran rohani massa melalui naratif sirah dan kisah keimanan yang menyentuh jiwa.",
     "category": "salaf",
-    "source": "Talbis Iblis, Ibn al-Jawzi, hlm. 120",
+    "source": "Talbis Iblis, Ibnu al-Jawzi, hlm. 120",
     "chapterIndex": 12,
     "subtopicIndex": 20,
     "arabic": "مَا أَحْوَجَ النَّاسَ إِلَى قَاصٍّ صَدُوقٍ يُذَكِّرُهُمْ بِاللَّهِ وَيُحْيِي فِي صُدُورِهِمْ أَمْجَادَ الإِيمَانِ!",
@@ -1137,7 +1137,7 @@ const ALMASAR_QUOTES = [
     "chapterNumber": "Bab 16",
     "chapterTitle": "Rangsangan Pembangunan dan Pembaharuan Haraki",
     "subtopicId": "c16_s5",
-    "subtopicTitle": "Para Fuqahā’' Adalah Pemimpin Politik Ummah",
+    "subtopicTitle": "Para Fuqahā’ Adalah Pemimpin Politik Ummah",
     "speaker": "Syeikh Muḥammad Aḥmad al-Rāsyid",
     "quote": "« أَمَانَةُ المَسَارِ تَقْتَضِي أَنْ لَا نَكْتُمَ الحَقِيقَةَ عَنِ الأُمَّةِ، بَلْ نُوَاجِهُهَا بِوَاقِعِهَا كَيْ تَنْهَضَ مِنْ كَبْوَتِهَا »\n\n“Amanah haluan perjuangan menuntut kita agar tidak menyembunyikan kebenaran daripada umat, sebaliknya kita menghadapi umat dengan realiti keadaannya agar ia bangkit daripada kejatuhannya.”\n\n⚔️ Fiqh Haraki: Ketelusan membimbing umat: kejujuran membentangkan realiti adalah prasyarat membangkitkan kesedaran revolusi islah.",
     "category": "rasyid",
@@ -1192,7 +1192,7 @@ const ALMASAR_QUOTES = [
     "chapterTitle": "Prinsip-Prinsip Perancangan Haraki",
     "subtopicId": "c17_s3",
     "subtopicTitle": "Kaedah-Kaedah Istinbat Perancangan Strategik",
-    "speaker": "Al-Hafiz Ibn Hajar al-‘Asqalānī",
+    "speaker": "Al-Hafiz Ibnu Hajar al-‘Asqalānī",
     "quote": "« إِذَا أَرَدْتَ أَنْ تَعْرِفَ نِهَايَةَ أَمْرٍ فَانْظُرْ إِلَى مَبْدَئِهِ، فَمَنْ كَانَتْ هِجْرَتُهُ لِلَّهِ فَنِهَايَتُهُ رِضْوَانُ اللَّهِ »\n\n“Apabila engkau ingin mengetahui kesudahan sesuatu perkara, maka lihatlah kepada permulaannya; sesiapa yang hijrahnya kerana Allah, maka kesudahannya adalah keredhaan Allah.”\n\n⚔️ Fiqh Haraki: Integriti niat permulaan: kejayaan akhir sesuatu projek dakwah bergantung kepada keikhlasan matlamat asalnya.",
     "category": "salaf",
     "source": "Al-Masār, Bab 17",
@@ -1202,7 +1202,7 @@ const ALMASAR_QUOTES = [
     "quote_ar": "إِذَا أَرَدْتَ أَنْ تَعْرِفَ نِهَايَةَ أَمْرٍ فَانْظُرْ إِلَى مَبْدَئِهِ، فَمَنْ كَانَتْ هِجْرَتُهُ لِلَّهِ فَنِهَايَتُهُ رِضْوَانُ اللَّهِ",
     "translation": "Apabila engkau ingin mengetahui kesudahan sesuatu perkara, maka lihatlah kepada permulaannya; sesiapa yang hijrahnya kerana Allah, maka kesudahannya adalah keredhaan Allah.",
     "dimensi": "Integriti niat permulaan: kejayaan akhir sesuatu projek dakwah bergantung kepada keikhlasan matlamat asalnya.",
-    "fullText": "« إِذَا أَرَدْتَ أَنْ تَعْرِفَ نِهَايَةَ أَمْرٍ فَانْظُرْ إِلَى مَبْدَئِهِ، فَمَنْ كَانَتْ هِجْرَتُهُ لِلَّهِ فَنِهَايَتُهُ رِضْوَانُ اللَّهِ »\n\n“Apabila engkau ingin mengetahui kesudahan sesuatu perkara, maka lihatlah kepada permulaannya; sesiapa yang hijrahnya kerana Allah, maka kesudahannya adalah keredhaan Allah.”\n\n⚔️ Fiqh Haraki: Integriti niat permulaan: kejayaan akhir sesuatu projek dakwah bergantung kepada keikhlasan matlamat asalnya.\n\n— Al-Hafiz Ibn Hajar al-‘Asqalānī (Bab 17: Prinsip-Prinsip Perancangan Haraki)"
+    "fullText": "« إِذَا أَرَدْتَ أَنْ تَعْرِفَ نِهَايَةَ أَمْرٍ فَانْظُرْ إِلَى مَبْدَئِهِ، فَمَنْ كَانَتْ هِجْرَتُهُ لِلَّهِ فَنِهَايَتُهُ رِضْوَانُ اللَّهِ »\n\n“Apabila engkau ingin mengetahui kesudahan sesuatu perkara, maka lihatlah kepada permulaannya; sesiapa yang hijrahnya kerana Allah, maka kesudahannya adalah keredhaan Allah.”\n\n⚔️ Fiqh Haraki: Integriti niat permulaan: kejayaan akhir sesuatu projek dakwah bergantung kepada keikhlasan matlamat asalnya.\n\n— Al-Hafiz Ibnu Hajar al-‘Asqalānī (Bab 17: Prinsip-Prinsip Perancangan Haraki)"
   },
   {
     "id": 70,
@@ -1375,7 +1375,7 @@ const ALMASAR_QUOTES = [
     "speaker": "Abdullah bin Mas‘ūd RA",
     "quote": "« مَنْ رَعَى حَقَّ الأُخُوَّةِ فِي الرَّخَاءِ وَجَدَ حُصُونَهَا مَنِيعَةً فِي الشِّدَّةِ وَالبَلَاءِ »\n\n“Sesiapa yang memelihara hak ukhuwah ketika waktu lapang dan senang, nescaya dia mendapati kubu-kubunya kebal teguh ketika waktu kesempitan dan ujian!”\n\n⚔️ Fiqh Haraki: Menyemai ukhuwah sebelum badai: menjaga hubungan persaudaraan ketika damai menjamin perpaduan kukuh saat menghadapi badai fitnah.",
     "category": "sahabat",
-    "source": "Kitab al-Zuhd oleh Ibn al-Mubārak (ms. 469)",
+    "source": "Kitab al-Zuhd oleh Ibnu al-Mubārak (ms. 469)",
     "chapterIndex": 19,
     "subtopicIndex": 4,
     "arabic": "مَنْ رَعَى حَقَّ الأُخُوَّةِ فِي الرَّخَاءِ وَجَدَ حُصُونَهَا مَنِيعَةً فِي الشِّدَّةِ وَالبَلَاءِ",
@@ -1605,16 +1605,16 @@ const ALMASAR_QUOTES = [
     "subtopicId": "c9_s5",
     "subtopicTitle": "Kaedah keempat: Memperhebatkan sebutan alasan-alasan atau hujah-hujah realiti bagi kewajipan beramal secara jamā‘ī.",
     "speaker": "Syeikh Muḥammad Aḥmad al-Rāsyid",
-    "quote": "« لَيْسَ التَّجْمِيعُ حَشْدَ أَرْقَامٍ جَامِدَةٍ، بَلْ هُوَ تَأْلِيفُ قُلُوبٍ تَتَعَاهَدُ عَلَى نُصْرَةِ شَرِيعَةِ الرَّحْمَنِ »\n\n“Menghimpun itu bukanlah mengumpulkan angka-angka yang kaku, sebaliknya ia adalah menjinakkan hati-hati yang saling berjanji setia untuk memenangkan syariat ar-Rahman!”\n\n⚔️ Fiqh Haraki: Kualiti perhimpunan vs kuantiti angka: membina ikatan janji setia berasaskan kesatuan hati, bukan sekadar memburu statistik keahlian.",
+    "quote": "« لَيْسَ التَّجْمِيعُ حَشْدَ أَرْقَامٍ جَامِدَةٍ، بَلْ هُوَ تَأْلِيفُ قُلُوبٍ تَتَعَاهَدُ عَلَى نُصْرَةِ شَرِيعَةِ الرَّحْمَنِ »\n\n“Menghimpun itu bukanlah mengumpulkan angka-angka yang kaku, sebaliknya ia adalah menjinakkan hati-hati yang saling berjanji setia untuk memenangkan syariat al-Raḥmān!”\n\n⚔️ Fiqh Haraki: Kualiti perhimpunan vs kuantiti angka: membina ikatan janji setia berasaskan kesatuan hati, bukan sekadar memburu statistik keahlian.",
     "category": "rasyid",
     "id": 92,
     "chapterIndex": 8,
     "subtopicIndex": 4,
     "arabic": "لَيْسَ التَّجْمِيعُ حَشْدَ أَرْقَامٍ جَامِدَةٍ، بَلْ هُوَ تَأْلِيفُ قُلُوبٍ تَتَعَاهَدُ عَلَى نُصْرَةِ شَرِيعَةِ الرَّحْمَنِ",
     "quote_ar": "لَيْسَ التَّجْمِيعُ حَشْدَ أَرْقَامٍ جَامِدَةٍ، بَلْ هُوَ تَأْلِيفُ قُلُوبٍ تَتَعَاهَدُ عَلَى نُصْرَةِ شَرِيعَةِ الرَّحْمَنِ",
-    "translation": "Menghimpun itu bukanlah mengumpulkan angka-angka yang kaku, sebaliknya ia adalah menjinakkan hati-hati yang saling berjanji setia untuk memenangkan syariat ar-Rahman!",
+    "translation": "Menghimpun itu bukanlah mengumpulkan angka-angka yang kaku, sebaliknya ia adalah menjinakkan hati-hati yang saling berjanji setia untuk memenangkan syariat al-Raḥmān!",
     "dimensi": "Kualiti perhimpunan vs kuantiti angka: membina ikatan janji setia berasaskan kesatuan hati, bukan sekadar memburu statistik keahlian.",
-    "fullText": "« لَيْسَ التَّجْمِيعُ حَشْدَ أَرْقَامٍ جَامِدَةٍ، بَلْ هُوَ تَأْلِيفُ قُلُوبٍ تَتَعَاهَدُ عَلَى نُصْرَةِ شَرِيعَةِ الرَّحْمَنِ »\n\n“Menghimpun itu bukanlah mengumpulkan angka-angka yang kaku, sebaliknya ia adalah menjinakkan hati-hati yang saling berjanji setia untuk memenangkan syariat ar-Rahman!”\n\n⚔️ Fiqh Haraki: Kualiti perhimpunan vs kuantiti angka: membina ikatan janji setia berasaskan kesatuan hati, bukan sekadar memburu statistik keahlian.\n\n— Syeikh Muḥammad Aḥmad al-Rāsyid (Bab 8: Seni Menghimpun (Funun al-Tajmi'))"
+    "fullText": "« لَيْسَ التَّجْمِيعُ حَشْدَ أَرْقَامٍ جَامِدَةٍ، بَلْ هُوَ تَأْلِيفُ قُلُوبٍ تَتَعَاهَدُ عَلَى نُصْرَةِ شَرِيعَةِ الرَّحْمَنِ »\n\n“Menghimpun itu bukanlah mengumpulkan angka-angka yang kaku, sebaliknya ia adalah menjinakkan hati-hati yang saling berjanji setia untuk memenangkan syariat al-Raḥmān!”\n\n⚔️ Fiqh Haraki: Kualiti perhimpunan vs kuantiti angka: membina ikatan janji setia berasaskan kesatuan hati, bukan sekadar memburu statistik keahlian.\n\n— Syeikh Muḥammad Aḥmad al-Rāsyid (Bab 8: Seni Menghimpun (Funun al-Tajmi'))"
   },
   {
     "chapterNumber": "Bab 12",
@@ -4099,3 +4099,4 @@ const ALMASAR_QUOTES = [
     "fullText": "« خَوْفُ غَيْرِ اللهِ : قَتْلُ الْعَمَلْ ... وَهُوَ لِلْأَحْيَاءِ قَطْعُ السُّبُلْ\nمَنْ نَمَا ذَا الْبَذْرَ يَوْماً فِي ثَرَاهْ ... حَرَمَتْهُ مِنْ تَجَلِّيْهَا الْحَيَاةْ\nيَسْرِقُ الرِّجْلَ قُوَى تَسْيَارِهَا ... يَسْلُبُ الرَّأْسَ قُوَى أَفْكَارِهَا »\n\n“Takut kepada selain Allah membunuh segala amal, dan bagi orang yang hidup, ia memutuskan jalan-jalan perjuangan. Sesiapa yang membiarkan benih ketakutan bertunas di tanah jiwanya, kehidupan akan mengharamkannya daripada menikmati keagungan kejayaan. Ia mencuri kekuatan melangkah daripada kedua-dua kaki, dan merampas daya pemikiran daripada kepala!”\n\n⚔️ Fiqh Haraki: Vaksin keberanian haraki dalam Khatimah al-Masār: melenyapkan ketakutan kepada makhluk agar akal perancang dan langkah kaki da‘i kekal merdeka bergerak menuju kemenangan.\n\n— Pujangga Dr. Muḥammad Iqbāl (Penutup: Menolak Ketakutan: Tiga Sangkaan Baik yang Menjana Optimisme Haraki)"
   }
 ];
+if (typeof window !== "undefined") window.ALMASAR_QUOTES = ALMASAR_QUOTES;

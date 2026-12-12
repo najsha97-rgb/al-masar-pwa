@@ -26,7 +26,7 @@
   <link rel="icon" type="image/jpeg" href="./almasar_islamic_icon.jpg">
   <link rel="apple-touch-icon" href="./almasar_islamic_icon.jpg">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=20261210_v110_translit">
+  <link rel="stylesheet" href="./css/style.css?v=20261212_v111_fasaB">
 
   <!-- Google Fonts: Premium Manuscript Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,30 +268,50 @@ window.togglePeradabanModal = function(show) {
 
     <!-- Header Actions & Layer Switcher -->
     <div class="header-actions">
-      <div class="layer-switcher" role="tablist">
-        <button class="layer-btn active" id="btnLayerLengkap" role="tab" aria-selected="true">
-          📖 <span>Versi Penuh</span>
+      <div class="layer-switcher" role="tablist" aria-label="Mod Paparan Kandungan Al-Masār">
+        <button type="button" class="layer-btn active" id="btnLayerLengkap" role="tab" aria-selected="true">
+          <svg class="nav-tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Versi Penuh</span>
         </button>
-        <button class="layer-btn" id="btnLayerRingkasan" role="tab" aria-selected="false">
-          ⚡ <span>Ringkasan</span>
+        <button type="button" class="layer-btn" id="btnLayerRingkasan" role="tab" aria-selected="false">
+          <svg class="nav-tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Ringkasan</span>
         </button>
-        <button class="layer-btn" id="btnLayerHikmah" role="tab" aria-selected="false">
-          💎 <span>Mutiara Hikmah</span>
+        <button type="button" class="layer-btn" id="btnLayerModul" role="tab" aria-selected="false">
+          <svg class="nav-tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Modul &amp; Peta</span>
         </button>
-        <button class="layer-btn" id="btnLayerKuiz" role="tab" aria-selected="false">
-          📝 <span>Kuiz (115)</span>
+        <button type="button" class="layer-btn" id="btnLayerHikmah" role="tab" aria-selected="false">
+          <svg class="nav-tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+          <span>Mutiara Hikmah</span>
         </button>
-        <button class="layer-btn" id="btnHeaderPeradaban" role="tab" aria-selected="false" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
-          🌍 <span>Ummah Fadhilah &amp; PBI</span>
+        <button type="button" class="layer-btn" id="btnLayerGlosari" role="tab" aria-selected="false">
+          <svg class="nav-tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Glosari</span>
         </button>
-        <button class="layer-btn" id="openTranslitBtn" role="button" aria-label="Buka Kaedah Transliterasi Arab–Rumi" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" onclick="openTranslitModal()">
-          <svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Transliterasi</span>
+        <button type="button" class="layer-btn" id="btnLayerKuiz" role="tab" aria-selected="false">
+          <svg class="nav-tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Kuiz (115)</span>
+        </button>
+        <button type="button" class="layer-btn" id="btnLayerArkib" role="tab" aria-selected="false">
+          <svg class="nav-tab-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Nota &amp; Arkib</span>
         </button>
       </div>
 
-      <button class="icon-btn" id="themeToggleBtn" title="Tukar Tema (Gelap/Cerah)" aria-label="Tukar Tema">
-        ☀️
-      </button>
+      <div class="header-tools">
+        <button type="button" class="header-tool-pill header-tool-peradaban" id="btnHeaderPeradaban" aria-label="Buka Wawasan Ummah Fadhilah &amp; PBI" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="tool-pill-text">Ummah &amp; PBI</span>
+        </button>
+        <button type="button" class="header-tool-pill" id="openTranslitBtn" aria-label="Buka Kaedah Transliterasi Arab–Rumi" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" onclick="openTranslitModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span class="tool-pill-text tool-pill-translit">Transliterasi</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Tukar Tema (Gelap/Cerah)" aria-label="Tukar Tema">
+          ☀️
+        </button>
+      </div>
     </div>
   </header>
 
@@ -381,6 +401,12 @@ window.togglePeradabanModal = function(show) {
           </div>
 
           <div class="tools-group">
+            <div class="lang-mode-group" id="almasarLangGroup" role="group" aria-label="Mod Paparan Bahasa">
+              <button type="button" class="tool-btn lang-mode-btn active" data-lang="bilingual" aria-pressed="true" onclick="setAlmasarLangMode('bilingual')">Selari M/A</button>
+              <button type="button" class="tool-btn lang-mode-btn" data-lang="melayu" aria-pressed="false" onclick="setAlmasarLangMode('melayu')">BM</button>
+              <button type="button" class="tool-btn lang-mode-btn" data-lang="arab" aria-pressed="false" onclick="setAlmasarLangMode('arab')">BA</button>
+            </div>
+            <button type="button" class="tool-btn tasykil-btn active" id="tasykilToggleBtn" aria-pressed="true" onclick="toggleAlmasarTasykil()" title="Hidupkan atau padamkan baris tasykil Arab">Tasykil: HIDUP</button>
             <button class="tool-btn" id="fontDecBtn" title="Kecilkan Fon">A-</button>
             <button class="tool-btn" id="fontResetBtn" title="Set Semula Saiz Fon">A</button>
             <button class="tool-btn" id="fontIncBtn" title="Besarkan Fon">A+</button>
@@ -607,12 +633,25 @@ window.togglePeradabanModal = function(show) {
     <span id="toastMsg">Notifikasi</span>
   </div>
 
+  <!-- Poster Lightbox Zoom Dialog -->
+  <dialog class="poster-lightbox-dialog" id="posterLightbox" aria-labelledby="posterLightboxTitle">
+    <div class="poster-lightbox-head">
+      <h4 class="poster-lightbox-title" id="posterLightboxTitle">Peta Konsep Al-Masār</h4>
+      <button type="button" class="fq-btn" id="closePosterLightbox" aria-label="Tutup Zum Poster">✕ Tutup</button>
+    </div>
+    <div class="poster-lightbox-body">
+      <img id="posterLightboxImg" src="" alt="" />
+      <p class="poster-lightbox-caption" id="posterLightboxCaption"></p>
+    </div>
+  </dialog>
+
   <!-- Data Scripts (Offline Direct Access) -->
-  <script src="./data/almasar_quotes.js?v=20261210_v110_translit"></script>
-  <script src="./data/almasar_data.js?v=20261210_v110_translit"></script>
-  <script src="./data/almasar_quiz.js?v=20261210_v110_translit"></script>
+  <script src="./data/almasar_quotes.js?v=20261212_v111_fasaB"></script>
+  <script src="./data/almasar_data.js?v=20261212_v111_fasaB"></script>
+  <script src="./data/almasar_quiz.js?v=20261212_v111_fasaB"></script>
+  <script src="./data/almasar_extras.js?v=20261212_v111_fasaB"></script>
   <!-- Application Core Script -->
-  <script src="./js/app.js?v=20261210_v110_translit"></script>
+  <script src="./js/app.js?v=20261212_v111_fasaB"></script>
 
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
