@@ -2229,7 +2229,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (myId !== state.ttsSessionId) return;
         if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
         stopArabicSpeech();
-        showToast('Suara Arab gagal dimainkan. Sila aktifkan pek bahasa Arabic di Tetapan Teks-ke-Pertuturan peranti anda.');
+        showToast('Suara Arab gagal dimainkan. Guna Chrome, Firefox atau Edge (elak Samsung/Mi Browser) & aktifkan pek Arabic di Tetapan TTS telefon.');
       };
       try { if (synth.paused) synth.resume(); } catch (_) {}
       synth.speak(u);
@@ -2295,7 +2295,7 @@ document.addEventListener('DOMContentLoaded', () => {
            return `<option value="${v.name.replace(/"/g, '&quot;')}" ${sel}>${lbl} (${v.lang})</option>`;
          }).join('')}</select>
          <select id="selMasarArRate" aria-label="Kelajuan bacaan">${rateOpts}</select>`
-      : '<span>ℹ️ Tip: Buka di Microsoft Edge atau aktifkan suara Arab (ar-SA) untuk bacaan Fusha.</span>';
+      : '<span>ℹ️ Tip: Guna pelayar Chrome, Firefox atau Edge (elak Samsung/Mi Browser) &amp; aktifkan pek Arab di Tetapan TTS telefon.</span>';
 
     bar.innerHTML = `
       <div class="hikmah-voice-controls">
