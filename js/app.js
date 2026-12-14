@@ -2040,12 +2040,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const parts = cleaned.split(/(?<=[.!?؟،؛:])\s+/);
     const out = [];
     for (const p of parts) {
-      if (p.length <= 210) {
+      if (p.length <= 155) {
         out.push(p);
       } else {
         let buf = '';
         for (const w of p.split(' ')) {
-          if ((buf + ' ' + w).length > 200) {
+          if ((buf + ' ' + w).length > 150) {
             if (buf) out.push(buf.trim());
             buf = w;
           } else {
@@ -2188,10 +2188,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     const voice = pickArabicVoice();
-    if (!voice) {
-      showToast('Suara Arab (ar-SA) belum ditemui. Buka di Microsoft Edge atau aktifkan pek bahasa Arab Windows.');
-      return;
-    }
     const synth = window.speechSynthesis;
     const wasBusy = synth.speaking || synth.pending;
     clearHikmahPlaylistTimer();
@@ -2199,7 +2195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try { synth.cancel(); } catch (_) {}
     try { if (synth.paused) synth.resume(); } catch (_) {}
 
-    const isOnlineNeural = /online|natural/i.test(voice.name || '');
+    const isOnlineNeural = !!(voice && /online|natural/i.test(voice.name || ''));
     const chunks = splitSpeechChunks(arText, isOnlineNeural);
     if (!chunks.length) {
       state.speakingScope = null;
@@ -2224,8 +2220,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const chunkText = chunks[ci++];
       const u = new SpeechSynthesisUtterance(chunkText);
       currentArabicUtterance = u;
-      u.voice = voice;
-      u.lang = voice.lang || 'ar-SA';
+      if (voice) u.voice = voice;
+      u.lang = (voice && voice.lang) ? voice.lang : 'ar-SA';
       u.rate = isBasmalahText(chunkText) ? Math.min(state.ttsRate, 0.88) : state.ttsRate;
       u.onend = next;
       u.onerror = e => {
@@ -2233,15 +2229,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (myId !== state.ttsSessionId) return;
         if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
         stopArabicSpeech();
+        showToast('Suara Arab gagal dimainkan. Sila aktifkan pek bahasa Arabic di Tetapan Teks-ke-Pertuturan peranti anda.');
       };
       try { if (synth.paused) synth.resume(); } catch (_) {}
       synth.speak(u);
     };
-    if (wasBusy) {
-      setTimeout(next, 60);
-    } else {
-      next();
-    }
+    if (wasBusy) { setTimeout(next, 60); } else { next(); }
   }
 
   function getPlayableHikmahItems() {
