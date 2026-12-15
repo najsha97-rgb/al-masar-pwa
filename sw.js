@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v111-dwibahasa-extras-tts5';
+const CACHE_NAME = 'almasar-v111-dwibahasa-extras-r2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -53,6 +53,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
 
   const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
 
   // Network-First untuk Navigasi HTML, Data Kitab, dan Script JS
   const isHtml = e.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
