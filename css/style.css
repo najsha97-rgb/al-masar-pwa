@@ -6256,3 +6256,183 @@ body::before {
   white-space: nowrap;
   border: 0;
 }
+
+/* ==========================================================================
+   TETRALOGI UI v2.0 STUDIO LAYER — CALM EDITORIAL READER & BLUE MOSQUE BACKDROP
+   ========================================================================== */
+html {
+  background-color: var(--bg-app);
+}
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body::before {
+  background-position: right center !important;
+  background-size: cover !important;
+  opacity: 0.72 !important;
+  filter: saturate(1.04) brightness(0.96) !important;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 75% 20%, rgba(2, 132, 199, 0.12), transparent 65%),
+    linear-gradient(125deg, rgba(4, 10, 24, 0.76) 0%, rgba(4, 10, 24, 0.28) 58%, rgba(4, 10, 24, 0.62) 100%) !important;
+}
+[data-theme="light"] body::before {
+  opacity: 0.56 !important;
+  filter: none !important;
+}
+[data-theme="light"] body::after {
+  background: linear-gradient(125deg, rgba(241, 246, 252, 0.80) 0%, rgba(241, 246, 252, 0.38) 60%, rgba(241, 246, 252, 0.74) 100%) !important;
+}
+
+/* Sepia Malam (3rd Editorial Reading Surface) */
+[data-theme="sepia"] {
+  color-scheme: light;
+  --bg-app: #eadfc9;
+  --bg-sidebar: #f3ead8;
+  --bg-card: rgba(247, 240, 225, 0.90);
+  --bg-card-hover: #efe4cc;
+  --bg-header: rgba(243, 234, 216, 0.94);
+  --bg-input: #e5d7bd;
+  --border-subtle: rgba(120, 88, 42, 0.32);
+  --border-card: rgba(120, 88, 42, 0.22);
+  --gold-primary: #9a5b13;
+  --gold-light: #7c440b;
+  --gold-dark: #78350f;
+  --sapphire-primary: #0369a1;
+  --sapphire-light: #075985;
+  --emerald-primary: #047857;
+  --text-main: #2e2416;
+  --text-muted: #5e4b34;
+  --text-light: #1e150a;
+  --text-gold: #7c440b;
+  --shadow-glow: 0 10px 26px rgba(67, 48, 24, 0.10);
+}
+[data-theme="sepia"] body::before {
+  background-image: url('../images/hero-bg.jpg') !important;
+  opacity: 0.54 !important;
+  filter: sepia(0.35) brightness(0.95) !important;
+}
+[data-theme="sepia"] body::after {
+  background: linear-gradient(125deg, rgba(234, 223, 201, 0.80) 0%, rgba(234, 223, 201, 0.38) 60%, rgba(234, 223, 201, 0.74) 100%) !important;
+}
+[data-theme="sepia"] .app-header {
+  background: rgba(243, 234, 216, 0.92);
+  border-bottom-color: rgba(120, 88, 42, 0.20);
+}
+[data-theme="sepia"] .brand-text h1 {
+  background: none !important;
+  -webkit-text-fill-color: #1e150a !important;
+  color: #1e150a !important;
+}
+[data-theme="sepia"] .hero-card {
+  background: linear-gradient(135deg, rgba(247, 240, 225, 0.92) 0%, rgba(239, 228, 204, 0.88) 100%);
+  border-color: rgba(154, 91, 19, 0.34);
+}
+[data-theme="sepia"] .hero-title,
+[data-theme="sepia"] .subtopic-main-title,
+[data-theme="sepia"] .chapter-parent-title {
+  color: #1e150a !important;
+}
+[data-theme="sepia"] .hero-desc,
+[data-theme="sepia"] .stat-item {
+  color: #4a3924 !important;
+}
+[data-theme="sepia"] .hero-ar-title,
+[data-theme="sepia"] .stat-item strong {
+  color: #7c440b !important;
+}
+[data-theme="sepia"] .quote-highlight-box {
+  background: rgba(154, 91, 19, 0.08);
+  border-left-color: #9a5b13;
+  color: #2e2416;
+}
+[data-theme="sepia"] .header-tool-pill {
+  background: #ebe0ca;
+  border-color: rgba(120, 88, 42, 0.28);
+  color: #2e2416;
+}
+
+.reading-progress-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  pointer-events: none;
+  background: transparent;
+}
+.reading-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sapphire-primary), var(--gold-primary));
+  transition: width 0.14s ease-out;
+}
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../images/hero-bg-dark.jpg') right 38% / cover no-repeat;
+  opacity: 0.65;
+  mask-image: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, 0.45) 45%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, 0.45) 45%, #000 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme="light"] .hero-card::before,
+[data-theme="sepia"] .hero-card::before {
+  background-image: url('../images/hero-bg.jpg');
+  opacity: 0.45;
+}
+.hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+.app-sidebar {
+  background: color-mix(in srgb, var(--bg-sidebar) 86%, transparent) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.reader-container,
+.almasar-col-ms,
+.summary-container {
+  background: color-mix(in srgb, var(--bg-card) 84%, transparent) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+html[data-prose-font="serif"] .content-body p,
+html[data-prose-font="serif"] .almasar-col-ms p,
+html[data-prose-font="serif"] .quote-highlight-box,
+html[data-prose-font="serif"] .summary-container p,
+html[data-prose-font="serif"] .summary-container li {
+  font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  line-height: 1.84;
+}
+.font-style-btn.active {
+  background: var(--gold-glow);
+  border-color: var(--gold-primary);
+  color: var(--gold-light);
+}
+@media print {
+  .reading-progress-rail,
+  body::before,
+  body::after,
+  .hero-card::before {
+    display: none !important;
+  }
+}

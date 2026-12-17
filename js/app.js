@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     langMode: localStorage.getItem('almasar_lang_mode') || 'bilingual', // 'bilingual' | 'melayu' | 'arab'
     showTasykil: localStorage.getItem('almasar_tasykil') !== 'off',
     theme: localStorage.getItem('almasar_theme') || 'dark',
+    proseFont: localStorage.getItem('almasar_prose_font') || 'serif',
     fontSize: parseFloat(localStorage.getItem('almasar_fontsize') || '1.05'),
     bookmarks: JSON.parse(localStorage.getItem('almasar_bookmarks') || '[]'),
     mobileNavOpen: false,
@@ -183,10 +184,45 @@ document.addEventListener('DOMContentLoaded', () => {
   const toast = document.getElementById('toastNotice');
   const toastMsg = document.getElementById('toastMsg');
 
-  // 2. Initialize Theme & Font Size
+  // 2. Initialize Theme, Prose Font & Font Size
+  if (!['dark', 'light', 'sepia'].includes(state.theme)) state.theme = 'dark';
   document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.setAttribute('data-prose-font', state.proseFont);
   updateThemeIcon();
   applyFontSize();
+  const fontFamilyToggleBtn = document.getElementById('fontFamilyToggleBtn');
+  function updateFontFamilyBtn() {
+    if (!fontFamilyToggleBtn) return;
+    const isSerif = state.proseFont === 'serif';
+    fontFamilyToggleBtn.classList.toggle('active', isSerif);
+    fontFamilyToggleBtn.setAttribute('aria-pressed', String(isSerif));
+    fontFamilyToggleBtn.textContent = isSerif ? 'Aa Serif' : 'Aa Sans';
+  }
+  updateFontFamilyBtn();
+  if (fontFamilyToggleBtn) {
+    fontFamilyToggleBtn.addEventListener('click', () => {
+      state.proseFont = state.proseFont === 'serif' ? 'sans' : 'serif';
+      document.documentElement.setAttribute('data-prose-font', state.proseFont);
+      localStorage.setItem('almasar_prose_font', state.proseFont);
+      updateFontFamilyBtn();
+      showToast(`Tulisan bacaan: ${state.proseFont === 'serif' ? 'Serif Buku' : 'Sans Moden'}`);
+    });
+  }
+  const readingProgressFill = document.getElementById('readingProgressFill');
+  if (readingProgressFill) {
+    window.addEventListener('scroll', () => {
+      const y = Math.max(0, window.scrollY);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      readingProgressFill.style.width = `${Math.min(100, Math.round((y / maxScroll) * 100))}%`;
+    }, { passive: true });
+  }
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (window.innerWidth <= 960 && typeof appSidebar !== 'undefined' && appSidebar) appSidebar.classList.add('open');
+      if (searchInput) { searchInput.focus(); searchInput.select(); }
+    }
+  });
 
   // 3. Register Service Worker for PWA
   if ('serviceWorker' in navigator) {
@@ -1559,17 +1595,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 9. Theme Switching
+  // 9. Theme Switching (Dark -> Cerah Kertas -> Sepia Malam)
+  const THEME_CYCLE = ['dark', 'light', 'sepia'];
+  const THEME_LABELS = { dark: 'Gelap Obsidian', light: 'Cerah Kertas', sepia: 'Sepia Malam' };
   function updateThemeIcon() {
-    themeToggleBtn.innerHTML = state.theme === 'dark' ? '☀️' : '🌙';
+    if (state.theme === 'dark') themeToggleBtn.innerHTML = '☀️';
+    else if (state.theme === 'light') themeToggleBtn.innerHTML = '📜';
+    else themeToggleBtn.innerHTML = '🌙';
   }
 
   themeToggleBtn.addEventListener('click', () => {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    const idx = THEME_CYCLE.indexOf(state.theme);
+    state.theme = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
     document.documentElement.setAttribute('data-theme', state.theme);
     localStorage.setItem('almasar_theme', state.theme);
     updateThemeIcon();
-    showToast(`Tema ${state.theme === 'dark' ? 'Gelap' : 'Cerah'} Diaktifkan`);
+    showToast(`Tema ${THEME_LABELS[state.theme]} Diaktifkan`);
   });
 
   // 10. Font Size Adjustments
