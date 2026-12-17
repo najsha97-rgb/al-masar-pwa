@@ -1972,7 +1972,7 @@ body.light-theme .mobile-menu-btn:hover .menu-icon-svg {
 
 .hikmah-hero-quote .ar-quote,
 .hikmah-card-body .ar-quote,
-.ar-quote {
+div.ar-quote {
   display: block !important;
   font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-style: normal !important;
@@ -1993,9 +1993,23 @@ body.light-theme .mobile-menu-btn:hover .menu-icon-svg {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+span.ar-quote {
+  display: inline !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  color: var(--gold-light, #fde047) !important;
+  unicode-bidi: isolate !important;
+  padding: 0 4px !important;
+}
+
+[data-theme="light"] span.ar-quote {
+  color: #8c6b00 !important;
+}
+
 [data-theme="light"] .hikmah-hero-quote .ar-quote,
 [data-theme="light"] .hikmah-card-body .ar-quote,
-[data-theme="light"] .ar-quote {
+[data-theme="light"] div.ar-quote {
   color: #8c6b00 !important;
   background: rgba(212, 175, 55, 0.1) !important;
   border-right-color: #b38600 !important;

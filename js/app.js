@@ -1401,8 +1401,15 @@ document.addEventListener('DOMContentLoaded', () => {
       formatted = formatted.replace(regex, '<span class="tokoh-name">$1</span>');
     });
 
-    // Format Arabic quote brackets « ... » without italics
-    formatted = formatted.replace(/«\s*(.*?)\s*»/g, '<span class="ar-quote" dir="rtl" style="font-style: normal !important; transform: none !important; font-family: \'Amiri\', serif;">« $1 »</span>');
+    // Format Arabic quote brackets « ... » without italics (hanya RTL jika dominan Arab)
+    formatted = formatted.replace(/«\s*(.*?)\s*»/g, (match, p1) => {
+      const arCount = (p1.match(/[\u0600-\u06FF]/g) || []).length;
+      const latCount = (p1.match(/[a-zA-Z]/g) || []).length;
+      if (arCount > 0 && arCount >= latCount) {
+        return `<span class="ar-quote" dir="rtl" style="font-style: normal !important; transform: none !important; font-family: 'Amiri', serif;">« ${p1} »</span>`;
+      }
+      return `« ${p1} »`;
+    });
 
     // Restore protected HTML tags
     return formatted.replace(/___HTML_TOKEN_(\d+)___/g, (_, i) => tokens[parseInt(i, 10)]);
