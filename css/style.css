@@ -6285,6 +6285,23 @@ body::after {
     radial-gradient(ellipse 80% 55% at 75% 20%, rgba(2, 132, 199, 0.12), transparent 65%),
     linear-gradient(125deg, rgba(4, 10, 24, 0.76) 0%, rgba(4, 10, 24, 0.28) 58%, rgba(4, 10, 24, 0.62) 100%) !important;
 }
+[data-theme="light"] {
+  --gold-primary: #b45309;
+  --gold-light: #7c440b;
+  --gold-dark: #92400e;
+  --gold-glow: rgba(180, 83, 9, 0.22);
+}
+[data-theme="light"] .arabic-text-amiri-gold,
+[data-theme="light"] .arabic-inline,
+[data-theme="light"] .ar-quote,
+[data-theme="light"] .ar-quote-block,
+[data-theme="light"] .ar-verse-line,
+[data-theme="light"] .ar-sadr,
+[data-theme="light"] .ar-ajuz,
+[data-theme="light"] .almasar-col-ar .ar-quote-block,
+[data-theme="light"] .almasar-col-ar .ar-poem-quote {
+  color: #6b3d00 !important;
+}
 [data-theme="light"] body::before {
   opacity: 0.56 !important;
   filter: none !important;
@@ -6293,8 +6310,8 @@ body::after {
   background: linear-gradient(125deg, rgba(241, 246, 252, 0.80) 0%, rgba(241, 246, 252, 0.38) 60%, rgba(241, 246, 252, 0.74) 100%) !important;
 }
 
-/* Sepia Malam (3rd Editorial Reading Surface) */
-[data-theme="sepia"] {
+/* Sepia Malam (inherits all [data-theme="light"] contrast rules + warm parchment surface) */
+[data-theme="light"][data-surface="sepia"] {
   color-scheme: light;
   --bg-app: #eadfc9;
   --bg-sidebar: #f3ead8;
@@ -6316,46 +6333,46 @@ body::after {
   --text-gold: #7c440b;
   --shadow-glow: 0 10px 26px rgba(67, 48, 24, 0.10);
 }
-[data-theme="sepia"] body::before {
+[data-theme="light"][data-surface="sepia"] body::before {
   background-image: url('../images/hero-bg.jpg') !important;
   opacity: 0.54 !important;
   filter: sepia(0.35) brightness(0.95) !important;
 }
-[data-theme="sepia"] body::after {
+[data-theme="light"][data-surface="sepia"] body::after {
   background: linear-gradient(125deg, rgba(234, 223, 201, 0.80) 0%, rgba(234, 223, 201, 0.38) 60%, rgba(234, 223, 201, 0.74) 100%) !important;
 }
-[data-theme="sepia"] .app-header {
+[data-theme="light"][data-surface="sepia"] .app-header {
   background: rgba(243, 234, 216, 0.92);
   border-bottom-color: rgba(120, 88, 42, 0.20);
 }
-[data-theme="sepia"] .brand-text h1 {
+[data-theme="light"][data-surface="sepia"] .brand-text h1 {
   background: none !important;
   -webkit-text-fill-color: #1e150a !important;
   color: #1e150a !important;
 }
-[data-theme="sepia"] .hero-card {
+[data-theme="light"][data-surface="sepia"] .hero-card {
   background: linear-gradient(135deg, rgba(247, 240, 225, 0.92) 0%, rgba(239, 228, 204, 0.88) 100%);
   border-color: rgba(154, 91, 19, 0.34);
 }
-[data-theme="sepia"] .hero-title,
-[data-theme="sepia"] .subtopic-main-title,
-[data-theme="sepia"] .chapter-parent-title {
+[data-theme="light"][data-surface="sepia"] .hero-title,
+[data-theme="light"][data-surface="sepia"] .subtopic-main-title,
+[data-theme="light"][data-surface="sepia"] .chapter-parent-title {
   color: #1e150a !important;
 }
-[data-theme="sepia"] .hero-desc,
-[data-theme="sepia"] .stat-item {
+[data-theme="light"][data-surface="sepia"] .hero-desc,
+[data-theme="light"][data-surface="sepia"] .stat-item {
   color: #4a3924 !important;
 }
-[data-theme="sepia"] .hero-ar-title,
-[data-theme="sepia"] .stat-item strong {
+[data-theme="light"][data-surface="sepia"] .hero-ar-title,
+[data-theme="light"][data-surface="sepia"] .stat-item strong {
   color: #7c440b !important;
 }
-[data-theme="sepia"] .quote-highlight-box {
+[data-theme="light"][data-surface="sepia"] .quote-highlight-box {
   background: rgba(154, 91, 19, 0.08);
   border-left-color: #9a5b13;
   color: #2e2416;
 }
-[data-theme="sepia"] .header-tool-pill {
+[data-theme="light"][data-surface="sepia"] .header-tool-pill {
   background: #ebe0ca;
   border-color: rgba(120, 88, 42, 0.28);
   color: #2e2416;
@@ -6394,8 +6411,7 @@ body::after {
   pointer-events: none;
   z-index: 0;
 }
-[data-theme="light"] .hero-card::before,
-[data-theme="sepia"] .hero-card::before {
+[data-theme="light"] .hero-card::before {
   background-image: url('../images/hero-bg.jpg');
   opacity: 0.45;
 }
