@@ -6452,3 +6452,106 @@ html[data-prose-font="serif"] .summary-container li {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   UMMAH FADHILAH (UM), KUASA NASIONAL (KN) & PBI — LIGHT MODE CONTRAST POLISH
+   ========================================================================== */
+[data-theme="light"] .sidebar-peradaban-promo .peradaban-promo-sub {
+  color: #92400e !important;
+}
+[data-theme="light"] .sidebar-peradaban-promo .peradaban-promo-badge {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: rgba(2, 132, 199, 0.35) !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-badge,
+[data-theme="light"] #modalPeradabanSpotlight .tarbiah-modal-badge {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: rgba(2, 132, 199, 0.38) !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .download-panel-title {
+  color: #0f172a !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn.docx-btn {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1e40af !important;
+  box-shadow: 0 2px 6px rgba(30, 64, 175, 0.08) !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn.pdf-btn {
+  background: #fff1f2 !important;
+  border-color: #fda4af !important;
+  color: #9f1239 !important;
+  box-shadow: 0 2px 6px rgba(159, 18, 57, 0.08) !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn:hover {
+  color: #ffffff !important;
+  background: #0284c7 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-doc-btn.pdf-btn:hover {
+  background: #be123c !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight {
+  background: #f0f9ff !important;
+  border-color: rgba(2, 132, 199, 0.32) !important;
+  color: #0f172a !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight h4,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-body > h4,
+[data-theme="light"] #modalPeradabanSpotlight .tetralogi-summary-box h4 {
+  color: #92400e !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-header span {
+  color: #0369a1 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-desc-text,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight p,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight ul,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-card-highlight li,
+[data-theme="light"] #modalPeradabanSpotlight .tetralogi-list {
+  color: #1e293b !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-pillar-card {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .tarbiah-pillar-titles h4 {
+  color: #0f172a !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .tarbiah-pillar-tag {
+  color: #0369a1 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .chain-box {
+  background: #ffffff !important;
+  border-color: rgba(180, 83, 9, 0.38) !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .chain-box .chain-badge,
+[data-theme="light"] #modalPeradabanSpotlight .chain-arrow {
+  color: #92400e !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .chain-box strong[style*="#7dd3fc"],
+[data-theme="light"] #modalPeradabanSpotlight .chain-box:nth-child(1) strong {
+  color: #0369a1 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .chain-box strong[style*="#fde047"],
+[data-theme="light"] #modalPeradabanSpotlight .chain-box:nth-child(3) strong {
+  color: #b45309 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .chain-box strong[style*="#6ee7b7"],
+[data-theme="light"] #modalPeradabanSpotlight .chain-box:nth-child(5) strong {
+  color: #047857 !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .chain-box p {
+  color: #1e293b !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .tarbiah-quote-box {
+  background: #fffbeb !important;
+  border-color: rgba(180, 83, 9, 0.35) !important;
+  color: #78350f !important;
+}
+[data-theme="light"] #modalPeradabanSpotlight .tarbiah-modal-footer,
+[data-theme="light"] #modalPeradabanSpotlight .peradaban-modal-footer {
+  background: #f1f5f9 !important;
+  border-top-color: #cbd5e1 !important;
+}
