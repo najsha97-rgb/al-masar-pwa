@@ -2053,7 +2053,7 @@ window.ALMASAR_QUIZ = [
       "Sekadar menilai hafalan tarikh lahir tokoh tanpa kaitan dengan perancangan realiti",
       "Melatih kader mentransformasikan diri menjadi \"arkitek gerakan\" yang menguasai fiqh tarjih maslahat, neraca nisbi, penyesuaian fasa, 10 faktor kesungguhan, persidangan perancangan, dan peta konsep haraki",
       "Menguji penguasaan bahasa Inggeris moden tanpa memahami istilah tarbiah",
-      "Menggantikan seluruh kitab Al-Munṭalaq dan Al-'Awā'iq supaya tidak perlu dibaca lagi"
+      "Menggantikan seluruh buku Al-Munṭalaq dan Al-'Awā'iq supaya tidak perlu dibaca lagi"
     ],
     "ans": 1,
     "exp": "Bab 20 membentuk sintesis bersepadu merangkumi Al-Munṭalaq (titik tolak), Al-'Awā'iq (ranjau) dan Al-Masār (seni perancangan)."
@@ -2132,7 +2132,7 @@ window.ALMASAR_QUIZ = [
       0,
       1
     ],
-    "exp": "Khatimah menutup kitab dengan keseimbangan ketaatan, adab ikhtilaf, kewaspadaan terhadap fitnah dalaman, dan optimisme berlandaskan husnuzhan."
+    "exp": "Khatimah menutup buku dengan keseimbangan ketaatan, adab ikhtilaf, kewaspadaan terhadap fitnah dalaman, dan optimisme berlandaskan husnuzhan."
   },
   {
     "groupId": "g11",
@@ -2203,7 +2203,7 @@ window.ALMASAR_QUIZ = [
     "groupId": "g11",
     "type": "fill",
     "topic": "Seruan Penutup Al-Masār",
-    "q": "Lengkapkan penutup wawasan kitab Al-Masār:",
+    "q": "Lengkapkan penutup wawasan buku Al-Masār:",
     "parts": [
       "Khatimah menutup risalah dengan menuntut",
       "[0]",

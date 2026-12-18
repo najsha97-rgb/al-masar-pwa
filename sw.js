@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almasar-v115-pbi';
+const CACHE_NAME = 'almasar-v115-pbi-pbi-buku';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -55,7 +55,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-First untuk Navigasi HTML, Data Kitab, dan Script JS
+  // Network-First untuk Navigasi HTML, Data Buku, dan Script JS
   const isHtml = e.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
   const isDynamicContent = url.pathname.includes('/data/') || url.pathname.includes('/js/');
 

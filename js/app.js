@@ -1484,7 +1484,7 @@ document.addEventListener('DOMContentLoaded', () => {
       prevSubBtn.innerHTML = `← ${prevCh.title}`;
     } else {
       prevSubBtn.disabled = true;
-      prevSubBtn.innerHTML = `← Permulaan Kitab`;
+      prevSubBtn.innerHTML = `← Permulaan Buku`;
     }
 
     // Check Next
@@ -1497,7 +1497,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nextSubBtn.innerHTML = `${nextCh.title} →`;
     } else {
       nextSubBtn.disabled = true;
-      nextSubBtn.innerHTML = `Tamat Kitab →`;
+      nextSubBtn.innerHTML = `Tamat Buku →`;
     }
   }
 
@@ -2826,7 +2826,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `"${item.quote}"\n\n` +
       `📚 Sumber: ${item.chapterNumber} — ${item.chapterTitle}\n` +
       `📑 Topik: ${item.subtopicTitle}\n` +
-      `🌟 Kitab Al-Masar — Syeikh Muhammad Ahmad Ar-Rasyid\n` +
+      `🌟 Buku Al-Masar — Syeikh Muhammad Ahmad Ar-Rasyid\n` +
       `🌐 https://najsha97-rgb.github.io/al-masar-pwa/`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3868,7 +3868,7 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.className = 'extras-hero-card';
     hero.innerHTML = `
       <h3>🗺️ Peta Konsep, ${(EXTRAS.infographics || []).length} Poster Infografik &amp; ${(EXTRAS.modules || []).length || 22} Modul Bahagian</h3>
-      <p>Gambaran besar struktur kitab <em>Al-Masār</em> daripada Prakata / Mukadimah hingga Bab 20 dan Khatimah merentasi fasa dasar perancangan, pengasasan, keterbukaan, pengumpulan kader, dan strategi peradaban.</p>
+      <p>Gambaran besar struktur buku <em>Al-Masār</em> daripada Prakata / Mukadimah hingga Bab 20 dan Khatimah merentasi fasa dasar perancangan, pengasasan, keterbukaan, pengumpulan kader, dan strategi peradaban.</p>
     `;
     container.appendChild(hero);
 
@@ -3909,7 +3909,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const modHeading = document.createElement('div');
     modHeading.className = 'extras-section-title';
-    modHeading.innerHTML = `<span>📚 ${(EXTRAS.modules || []).length || 22} Modul Bahagian Kitab (Mukadimah, Bab 1–20 &amp; Khatimah)</span>`;
+    modHeading.innerHTML = `<span>📚 ${(EXTRAS.modules || []).length || 22} Modul Bahagian Buku (Mukadimah, Bab 1–20 &amp; Khatimah)</span>`;
     container.appendChild(modHeading);
 
     const filterBar = document.createElement('div');
@@ -4103,7 +4103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.className = 'extras-hero-card';
     hero.innerHTML = `
       <h3>🗂️ Nota Kaki Takhrij, Tokoh Ulama &amp; Bibliografi Rujukan</h3>
-      <p>Arkib sumber ilmiah lengkap kitab <em>Al-Masār</em>: ${allFootnotes.length} nota kaki rujukan teks, ${allScholars.length} profil tokoh klasik serta pemikir moden, dan ${allBib.length} kategori bibliografi kitab.</p>
+      <p>Arkib sumber ilmiah lengkap buku <em>Al-Masār</em>: ${allFootnotes.length} nota kaki rujukan teks, ${allScholars.length} profil tokoh klasik serta pemikir moden, dan ${allBib.length} kategori bibliografi kitab.</p>
     `;
     container.appendChild(hero);
 
@@ -4111,7 +4111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toolbar.className = 'extras-toolbar';
     toolbar.innerHTML = `
       <search class="extras-search-wrap">
-        <label for="arkibSearchInput" class="sr-only">Cari nota kaki, tokoh ulama, atau kitab rujukan</label>
+        <label for="arkibSearchInput" class="sr-only">Cari nota kaki, tokoh ulama, atau kitab/buku rujukan</label>
         <span class="extras-search-icon" aria-hidden="true">🔍</span>
         <input id="arkibSearchInput" type="search" class="hikmah-search-input" placeholder="Cari nombor nota, nama tokoh (cth: al-Bannā), atau kitab..." value="${escExtrasHtml(extrasState.arkibQuery)}" autocomplete="off" />
       </search>
@@ -4238,7 +4238,7 @@ document.addEventListener('DOMContentLoaded', () => {
       countEl.textContent = `Memaparkan ${totalBooks} karya rujukan merentas ${filteredCats.length} kategori`;
       box.className = 'extras-grid-2';
       if (!filteredCats.length) {
-        box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Tiada kitab atau karya rujukan sepadan.</div>';
+        box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Tiada kitab atau buku rujukan sepadan.</div>';
         return;
       }
       box.innerHTML = filteredCats.map(cat => `

@@ -1,4 +1,4 @@
-// Data Tambahan Bersepadu Kitab Al-Masār: Modul & Peta, Infografik, Glosari Istilah, Tokoh Ulama & Bibliografi Rujukan
+// Data Tambahan Bersepadu Buku Al-Masār: Modul & Peta, Infografik, Glosari Istilah, Tokoh Ulama & Bibliografi Rujukan
 window.ALMASAR_EXTRAS = {
   "modules": [
     {
@@ -225,7 +225,7 @@ window.ALMASAR_EXTRAS = {
   "infographics": [
     {
       "src": "./images/infografik-01.svg",
-      "title": "1. Senibina 4 Fasa Kitab Al-Masār",
+      "title": "1. Senibina 4 Fasa Buku Al-Masār",
       "caption": "Peta induk merangkumi dasar polisi, pengasasan, pengumpulan kader, keanjalan taktikal, dan peribadi eksekutif.",
       "targetCh": 0,
       "targetSt": 0
@@ -455,7 +455,7 @@ window.ALMASAR_EXTRAS = {
       "term": "Isti’nāf al-Wa‘y (Menyambung Kesedaran)",
       "ar": "اسْتِئْنَافُ الوَعْيِ",
       "cat": "Konsep Induk",
-      "def": "Seruan penutup kitab agar setiap da‘ī memperbaharui kesedaran strategik, memelihara adab perbezaan, dan bersiap sedia menghadapi pusingan masa depan dakwah (Khatimah).",
+      "def": "Seruan penutup buku agar setiap da‘ī memperbaharui kesedaran strategik, memelihara adab perbezaan, dan bersiap sedia menghadapi pusingan masa depan dakwah (Khatimah).",
       "targetCh": 21,
       "targetSt": 7
     }
